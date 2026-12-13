@@ -6,7 +6,7 @@
     btn.setAttribute('aria-expanded', open);
   });
 
-  // forms: submission service is connected later (info@tipikmeseleler.com).
+  // forms: submission service is connected later (tipikmeseleler@gmail.com).
   // Until then the form validates and shows a notice instead of sending.
   for (const f of document.querySelectorAll('form[data-demo]')) {
     f.addEventListener('submit', e => {
