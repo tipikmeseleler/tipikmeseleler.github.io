@@ -171,3 +171,5 @@ mark{background:#f8dccf;color:var(--ink);padding:0 4px;border-radius:4px}
 .ctrl button{width:42px;height:42px;border-radius:50%;border:1px solid var(--line2);background:#fff;color:var(--ink);font-size:17px;cursor:pointer}
 .ctrl button:hover{border-color:var(--ink)}
 .dots{display:flex;gap:6px;margin-right:auto}.dots i{width:7px;height:7px;border-radius:50%;background:var(--line2);transition:background .2s,width .2s}.dots i.on{background:var(--or2);width:22px;border-radius:5px}
+.msg.err{background:var(--orl);border-color:#efc9b9}
+.soc a{font-weight:500}

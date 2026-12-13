@@ -17,6 +17,36 @@
     });
   }
 
+
+  // live forms: sent to tipikmeseleler@gmail.com through FormSubmit
+  for (const f of document.querySelectorAll('form[data-mail]')) {
+    f.addEventListener('submit', async e => {
+      e.preventDefault();
+      if (!f.reportValidity()) return;
+      const m = f.querySelector('.msg'), b = f.querySelector('button[type=submit]');
+      const show = (t, ok) => { m.textContent = t; m.classList.toggle('err', !ok); m.classList.add('show'); };
+      const d = Object.fromEntries(new FormData(f));
+      if (d._honey) return;
+      delete d._honey;
+      d._subject = 'Tipik Meseleler sitesi: ' + (d.konu || 'yeni mesaj');
+      const names = { ad: 'Ad soyad', eposta: 'E-posta', konu: 'Konu', mesaj: 'Mesaj' };
+      for (const k in names) if (k in d) { d[names[k]] = d[k]; if (k !== 'eposta') delete d[k]; }
+      d._template = 'table';
+      if (d.eposta) { d._replyto = d.eposta; delete d.eposta; }
+      b.disabled = true; b.textContent = 'Gönderiliyor…';
+      try {
+        const r = await fetch('https://formsubmit.co/ajax/tipikmeseleler@gmail.com', {
+          method: 'POST', headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' }, body: JSON.stringify(d) });
+        const j = await r.json().catch(() => ({}));
+        if (!r.ok || String(j.success) === 'false') throw new Error(j.message || r.status);
+        f.reset();
+        show('Teşekkürler, mesajınız bize ulaştı. En kısa sürede e-postayla dönüş yapacağız.', true);
+      } catch (err) {
+        show('Mesaj gönderilemedi. Lütfen biraz sonra tekrar deneyin ya da doğrudan tipikmeseleler@gmail.com adresine yazın.', false);
+      } finally { b.disabled = false; b.textContent = 'Gönder'; }
+    });
+  }
+
   // test page: enable "pay" only when all consents are ticked (payment provider added later)
   const pay = document.querySelector('#pay');
   if (pay) {
