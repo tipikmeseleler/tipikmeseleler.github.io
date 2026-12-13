@@ -18,43 +18,28 @@
   }
 
 
-  // live forms: sent to tipikmeseleler@gmail.com through FormSubmit.
-  // Fast path = background request; if it fails or hangs, the form is posted normally
-  // and FormSubmit sends the visitor back here with ?gonderildi=1.
+  // live forms: answers go to the Tipik Meseleler Google Form (tipikmeseleler@gmail.com),
+  // which e-mails a notification for every new message and keeps them in a sheet.
+  const GFORM = 'https://docs.google.com/forms/d/e/1FAIpQLSfcublPPGYCeSKUuVnhY0qZ-uzLmYa4lsIMpuJIyanqECoLyg/formResponse';
+  const ENTRY = { ad: 'entry.1591403992', eposta: 'entry.737333273', konu: 'entry.1531858833', mesaj: 'entry.1775989369' };
   for (const f of document.querySelectorAll('form[data-mail]')) {
     const m = f.querySelector('.msg'), b = f.querySelector('button[type=submit]');
     const show = (t, ok) => { m.textContent = t; m.classList.toggle('err', !ok); m.classList.add('show'); };
-    const OK = 'Teşekkürler, mesajınız bize ulaştı. En kısa sürede e-postayla dönüş yapacağız.';
-    if (new URLSearchParams(location.search).has('gonderildi')) show(OK, true);
-    const back = location.origin + location.pathname + '?gonderildi=1';
-    const hidden = (n, v) => { let i = f.querySelector(`input[name="${n}"]`); if (!i) { i = document.createElement('input'); i.type = 'hidden'; i.name = n; f.appendChild(i); } i.value = v; };
-    let native = false;
     f.addEventListener('submit', async e => {
-      if (native) return;
       e.preventDefault();
       if (!f.reportValidity()) return;
       const raw = Object.fromEntries(new FormData(f));
       if (raw._honey) return;
-      const subject = 'Tipik Meseleler sitesi: ' + (raw.konu || 'yeni mesaj');
-      const d = { _subject: subject, _template: 'table', _replyto: raw.eposta || '' };
-      const names = { ad: 'Ad soyad', eposta: 'E-posta', konu: 'Konu', mesaj: 'Mesaj' };
-      for (const k in names) if (k in raw) d[names[k]] = raw[k];
+      const body = new URLSearchParams();
+      for (const k in ENTRY) body.append(ENTRY[k], raw[k] || '');
       b.disabled = true; b.textContent = 'Gönderiliyor…';
-      const ac = new AbortController(), t = setTimeout(() => ac.abort(), 12000);
       try {
-        const r = await fetch('https://formsubmit.co/ajax/tipikmeseleler@gmail.com', {
-          method: 'POST', signal: ac.signal,
-          headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' }, body: JSON.stringify(d) });
-        const j = await r.json().catch(() => ({}));
-        if (!r.ok || String(j.success) === 'false') throw new Error(j.message || r.status);
-        clearTimeout(t); f.reset(); b.disabled = false; b.textContent = 'Gönder';
-        show(OK, true);
+        await fetch(GFORM, { method: 'POST', mode: 'no-cors', body });
+        f.reset();
+        show('Teşekkürler, mesajınız bize ulaştı. En kısa sürede e-postayla dönüş yapacağız.', true);
       } catch (err) {
-        clearTimeout(t);
-        hidden('_subject', subject); hidden('_template', 'table'); hidden('_next', back); hidden('_captcha', 'false');
-        if (raw.eposta) hidden('_replyto', raw.eposta);
-        native = true; f.submit();
-      }
+        show('Mesaj gönderilemedi. Lütfen internet bağlantınızı kontrol edip tekrar deneyin ya da doğrudan tipikmeseleler@gmail.com adresine yazın.', false);
+      } finally { b.disabled = false; b.textContent = 'Gönder'; }
     });
   }
 
