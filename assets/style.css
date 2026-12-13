@@ -173,3 +173,7 @@ mark{background:#f8dccf;color:var(--ink);padding:0 4px;border-radius:4px}
 .dots{display:flex;gap:6px;margin-right:auto}.dots i{width:7px;height:7px;border-radius:50%;background:var(--line2);transition:background .2s,width .2s}.dots i.on{background:var(--or2);width:22px;border-radius:5px}
 .msg.err{background:var(--orl);border-color:#efc9b9}
 .soc a{font-weight:500}
+
+.portre{display:block;width:100%;height:auto;aspect-ratio:4/5;object-fit:cover;border-radius:18px;margin-bottom:20px;border-bottom:8px solid var(--or)}
+.portre.te{border-bottom-color:var(--te)}
+.coach-ad h2{margin-top:0}
