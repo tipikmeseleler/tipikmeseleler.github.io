@@ -23,3 +23,50 @@
     }
   });
 })();
+
+/* Telefon menüsü: solda hamburger, ortada logo, sağda test düğmesi; soldan açılan çekmece */
+(function () {
+  var ana = document.querySelector('.ana');
+  if (!ana) return;
+  var canli = !!document.querySelector('a[href^="merkez-testi.html"]');
+  var test = canli ? 'merkez-testi.html' : 'test.html';
+  var sayfa = function (h) { return canli ? h : '#'; };
+  var ogeler = [
+    ['Üç merkez', '#merkez-serit'], ['Tipik meseleler', '#meseleler'], ['Bölümler', '#bolumler'],
+    ['Koçlarımız', '#koclar'], ['Bireysel koçluk', sayfa('bireysel-kocluk.html')],
+    ['Enneagram Programı', sayfa('grup-egitimleri.html')], ['İletişim', sayfa('iletisim.html')]
+  ];
+  var logo = (document.querySelector('.ana header img') || {}).src || '';
+  var bar = document.createElement('div');
+  bar.className = 'm-cubuk';
+  bar.innerHTML =
+    '<button type="button" class="m-ac" aria-label="Menüyü aç" aria-expanded="false" aria-controls="m-cekmece"><span></span><span></span><span></span></button>' +
+    '<a href="#" class="m-logo" aria-label="Tipik Meseleler ana sayfa"><img src="' + logo + '" alt=""><b><i>TİPİK</i> MESELELER</b></a>' +
+    '<a href="' + test + '" class="m-cta">Merkezinizi bulun</a>';
+  var cek = document.createElement('div');
+  cek.className = 'm-perde';
+  cek.innerHTML =
+    '<nav id="m-cekmece" class="m-cekmece" aria-label="Site menüsü">' +
+    '<button type="button" class="m-kapat" aria-label="Menüyü kapat">×</button>' +
+    '<a href="' + test + '" class="m-buyuk">Merkezinizi 2 dakikada bulun</a>' +
+    ogeler.map(function (o) { return '<a href="' + o[1] + '" class="m-oge">' + o[0] + '</a>'; }).join('') +
+    '<div class="m-sosyal"><a href="https://www.instagram.com/tipikmeseleler/" target="_blank" rel="noopener">Instagram</a><a href="https://www.youtube.com/@TipikMeseleler" target="_blank" rel="noopener">YouTube</a><a href="https://www.tiktok.com/@tipikmeseleler" target="_blank" rel="noopener">TikTok</a><a href="https://x.com/tipikmeseleler" target="_blank" rel="noopener">X</a></div>' +
+    '</nav>';
+  document.body.appendChild(bar);
+  document.body.appendChild(cek);
+  var ac = bar.querySelector('.m-ac');
+  function kapat() { cek.classList.remove('acik'); ac.setAttribute('aria-expanded', 'false'); document.body.style.overflow = ''; ac.focus(); }
+  function aç() { cek.classList.add('acik'); ac.setAttribute('aria-expanded', 'true'); document.body.style.overflow = 'hidden'; cek.querySelector('.m-buyuk').focus(); }
+  ac.addEventListener('click', aç);
+  cek.querySelector('.m-kapat').addEventListener('click', kapat);
+  cek.addEventListener('click', function (e) { if (e.target === cek || e.target.closest('.m-oge,.m-buyuk')) kapat(); });
+  document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && cek.classList.contains('acik')) kapat(); });
+  bar.querySelector('.m-logo').addEventListener('click', function (e) { e.preventDefault(); window.scrollTo({ top: 0, behavior: 'smooth' }); });
+  var son = window.scrollY;
+  window.addEventListener('scroll', function () {
+    var y = window.scrollY;
+    bar.classList.toggle('gizli', y > son && y > 120);
+    bar.classList.toggle('dolu', y > 40);
+    son = y;
+  }, { passive: true });
+})();

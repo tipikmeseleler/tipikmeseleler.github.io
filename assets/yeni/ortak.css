@@ -52,3 +52,38 @@ img{max-width:100%}
   .ana article img{border-radius:16px!important}
   .ana a[href*="konu="]{display:flex;justify-content:center;text-align:center;width:100%;box-sizing:border-box}
 }
+
+/* Telefon menüsü */
+.m-cubuk,.m-perde{display:none}
+@media (max-width:640px){
+  .ana>section:first-child>header{display:none!important}
+  .ana>section:first-child{padding-top:56px}
+  .m-cubuk{display:flex;position:fixed;left:0;right:0;top:0;z-index:40;height:56px;box-sizing:border-box;padding:0 10px 0 6px;align-items:center;gap:6px;background:#1c2537;color:#F7F0E6;font-family:Manrope,system-ui,sans-serif;transition:transform .25s ease,background .25s ease,box-shadow .25s ease}
+  .deneme-serit~.m-cubuk{top:0}
+  .m-cubuk.dolu{background:#F7F0E6;color:#22304A;box-shadow:0 1px 0 #DCCDB8}
+  .m-cubuk.gizli{transform:translateY(-100%)}
+  .m-ac{width:44px;height:44px;border:0;background:none;display:flex;flex-direction:column;justify-content:center;align-items:center;gap:5px;cursor:pointer;padding:0;color:inherit}
+  .m-ac span{display:block;width:22px;height:2px;border-radius:2px;background:currentColor}
+  .m-logo{display:flex;align-items:center;gap:8px;text-decoration:none;color:inherit;min-width:0}
+  .m-logo img{width:30px;height:30px}
+  .m-logo b{font-size:14px;font-weight:800;letter-spacing:.05em;white-space:nowrap}
+  .m-logo i{font-style:normal;color:#F0A182}
+  .m-cubuk.dolu .m-logo i{color:#D9714E}
+  .m-cta{margin-left:auto;background:#D9714E;color:#fff!important;text-decoration:none;font-weight:700;font-size:13px;padding:9px 13px;border-radius:999px;white-space:nowrap}
+  .m-perde{display:block;position:fixed;inset:0;z-index:60;background:rgba(15,20,32,.55);opacity:0;pointer-events:none;transition:opacity .25s ease}
+  .m-perde.acik{opacity:1;pointer-events:auto}
+  .m-cekmece{position:absolute;left:0;top:0;bottom:0;width:86%;max-width:360px;box-sizing:border-box;background:#22304A;color:#F7F0E6;padding:64px 26px 28px;display:flex;flex-direction:column;gap:4px;overflow-y:auto;transform:translateX(-100%);transition:transform .28s ease;font-family:Manrope,system-ui,sans-serif}
+  .m-perde.acik .m-cekmece{transform:none}
+  .m-kapat{position:absolute;top:10px;left:10px;width:44px;height:44px;border:0;background:none;color:#F7F0E6;font-size:30px;line-height:1;cursor:pointer}
+  .m-buyuk{display:block;text-align:center;background:#D9714E;color:#fff!important;text-decoration:none;font-weight:700;font-size:16px;padding:15px 18px;border-radius:999px;margin-bottom:14px}
+  .m-oge{display:block;color:#F7F0E6!important;text-decoration:none;font-family:Newsreader,Georgia,serif;font-size:26px;padding:9px 0;border-bottom:1px solid rgba(247,240,230,.12)}
+  .m-sosyal{margin-top:auto;padding-top:22px;display:flex;flex-wrap:wrap;gap:14px;font-size:14px}
+  .m-sosyal a{color:#cfd5e2!important}
+}
+@media (max-width:640px) and (prefers-reduced-motion:reduce){.m-cekmece,.m-cubuk,.m-perde{transition:none}}
+/* Üç merkez şeridi telefonda */
+@media (max-width:640px){
+  #merkez-serit{padding:40px 20px!important}
+  #merkez-serit h2{font-size:30px!important}
+  #merkez-serit a{padding:16px 18px!important}
+}
