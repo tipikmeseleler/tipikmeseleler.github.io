@@ -72,3 +72,42 @@
     son = y;
   }, { passive: true });
 })();
+
+/* Koç tanıtım videoları: portre fotoğrafı kapak, video yüklenene kadar "çok yakında" */
+(function () {
+  var bolum = document.getElementById('koclar');
+  if (!bolum) return;
+  var canli = !!document.querySelector('a[href^="merkez-testi.html"]');
+  var klasor = canli ? 'assets/yeni/video/' : 'video/';
+  var KOC = [
+    { ad: 'nilay', dosya: 'nilay-mesaj.mp4', baslik: "Nilay'dan size bir mesaj var", etiket: "Nilay'dan size bir mesaj · 40 sn", yakinda: "Nilay'ın size kısa bir mesajı var; çok yakında burada." },
+    { ad: 'yigit', dosya: 'yigit-mesaj.mp4', baslik: "Yiğit'ten size bir mesaj var", etiket: "Yiğit'ten size bir mesaj · 40 sn", yakinda: "Yiğit'in size kısa bir mesajı var; çok yakında burada." }
+  ];
+  KOC.forEach(function (k) {
+    var img = bolum.querySelector('img[src*="' + k.ad + '"]');
+    if (!img) return;
+    var kutu = img.parentNode;
+    var rozet = document.createElement('button');
+    rozet.type = 'button';
+    rozet.className = 'koc-rozet';
+    rozet.disabled = true;
+    rozet.innerHTML = '<span class="ik saat" aria-hidden="true"></span><span class="ym"></span>';
+    rozet.querySelector('.ym').textContent = k.yakinda;
+    kutu.appendChild(rozet);
+    fetch(klasor + k.dosya, { method: 'HEAD' }).then(function (r) {
+      if (!r.ok) return;
+      rozet.disabled = false;
+      rozet.classList.add('hazir');
+      rozet.querySelector('.ik').className = 'ik oynat';
+      rozet.querySelector('.ym').textContent = k.etiket;
+      rozet.setAttribute('aria-label', k.baslik + ', videoyu oynat');
+      rozet.addEventListener('click', function () {
+        var v = document.createElement('video');
+        v.src = klasor + k.dosya; v.controls = true; v.playsInline = true; v.poster = img.src;
+        v.className = img.className; v.setAttribute('style', img.getAttribute('style'));
+        v.style.background = '#000';
+        img.replaceWith(v); rozet.remove(); v.play();
+      });
+    }).catch(function () {});
+  });
+})();
