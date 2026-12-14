@@ -74,6 +74,17 @@ p{margin:0}
 .koyu{text-decoration:none;background:#22304A;color:#F7F0E6;border-radius:16px;padding:18px;display:flex;flex-direction:column;gap:4px}
 .koyu b{font-size:17px}.koyu small{font-size:13px;color:#cfd5e2}
 .yeniden{background:none;border:0;cursor:pointer;font:600 14px Manrope,system-ui,sans-serif;text-decoration:underline;color:#22304A}
+.video{background:#1a1a1a;border-radius:18px;padding:16px;display:flex;flex-direction:column;gap:12px;color:#F7F0E6}
+.video .vb{font-family:Newsreader,Georgia,serif;font-size:22px;line-height:1.2;margin:0}
+.video .va{font-size:13px;color:#bdbdbd;margin:0}
+.video .ekran{position:relative;border-radius:12px;overflow:hidden;background:#000;aspect-ratio:16/9}
+.video video{display:block;width:100%;height:100%;object-fit:cover;background:#000}
+.video .yakinda{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;text-align:center;padding:16px;background:linear-gradient(rgba(20,25,36,.55),rgba(20,25,36,.8)),var(--kapak) center/cover}
+.video .yakinda i{width:54px;height:54px;border-radius:50%;background:rgba(247,240,230,.92);display:flex;align-items:center;justify-content:center}
+.video .yakinda i:after{content:"";border-left:16px solid #22304A;border-top:10px solid transparent;border-bottom:10px solid transparent;margin-left:4px}
+.video .yakinda b{font-size:14px;letter-spacing:.04em}
+.video .soru{font-family:Newsreader,Georgia,serif;font-style:italic;font-size:16px;line-height:1.45;margin:0;color:#e9e3d8}
+.video .renk{height:4px;border-radius:4px;width:48px}
 [hidden]{display:none!important}
 </style>
 </head>
@@ -114,6 +125,16 @@ p{margin:0}
     <div class="puanlar" id="puanlar"></div>
     <div id="konuSonuc" hidden style="background:#FFFDF9;border:1.5px solid #D9714E;border-radius:16px;padding:16px;display:flex;flex-direction:column;gap:8px"><small style="font-size:11px;font-weight:700;letter-spacing:.12em;color:#B4532F" id="konuSonucEtiket"></small><p style="font-size:15px;line-height:1.5" id="konuYorum"></p><p style="font-size:14px;line-height:1.5;color:#4a5468"><b style="color:#22304A">Bu hafta deneyin: </b><span id="konuDene"></span></p></div>
     <div id="kartlar" style="display:flex;flex-direction:column;gap:14px"></div>
+    <div class="video" id="videoAlan">
+      <div class="renk" id="videoRenk"></div>
+      <p class="vb" id="videoBaslik"></p>
+      <p class="va" id="videoAlt"></p>
+      <div class="ekran">
+        <video id="videoOynat" controls playsinline preload="none" hidden></video>
+        <div class="yakinda" id="videoYakinda"><i></i><b id="videoYakindaMetin"></b></div>
+      </div>
+      <p class="soru" id="videoSoru"></p>
+    </div>
     <div class="not"><b style="color:#22304A">Bu bir ipucu, teşhis değil.</b> Her merkezin ortasındaki tip (3, 6, 9) o merkezin duygusundan biraz daha uzaktır. Örneğin bir 9 kendini öfkeli biri olarak görmeyebilir. Sonuç size tam oturmuyorsa sebebi bu olabilir.</div>
     <div class="story">
       <img id="storyImg" src="" alt="Story kartı önizlemesi">
@@ -215,6 +236,27 @@ function render() {
   if (step >= Q.length) result();
 }
 
+
+var VIDEO_METIN = {"D": {"baslik": "Fark edilmek sizin için neden bu kadar önemli?", "alt": "Nilay ve Yiğit duygu merkezini gündelik örneklerle konuşuyor. Kendinizi tanıdığınız yeri siz seçin. · Yaklaşık 3 dakika", "etiket": "İzleyin · 3 dk", "yakinda": "Nilay ve Yiğit'in duygu merkezini anlattığı kısa video çok yakında burada olacak.", "soru": "İzlerken kendinize sorun: Görülmediğimi hissettiğimde içimde ne olur?"}, "Z": {"baslik": "Zihniniz hep bir adım önde mi koşuyor?", "alt": "Nilay ve Yiğit zihin merkezini gündelik örneklerle konuşuyor. Kendinizi tanıdığınız yeri siz seçin. · Yaklaşık 3 dakika", "etiket": "İzleyin · 3 dk", "yakinda": "Nilay ve Yiğit'in zihin merkezini anlattığı kısa video çok yakında burada olacak.", "soru": "İzlerken kendinize sorun: Kaygılandığımda güveni nerede ararım?"}, "B": {"baslik": "Bir şey ters gittiğinde önce bedeniniz mi fark ediyor?", "alt": "Nilay ve Yiğit beden merkezini gündelik örneklerle konuşuyor. Kendinizi tanıdığınız yeri siz seçin. · Yaklaşık 3 dakika", "etiket": "İzleyin · 3 dk", "yakinda": "Nilay ve Yiğit'in beden merkezini anlattığı kısa video çok yakında burada olacak.", "soru": "İzlerken kendinize sorun: Alanıma karışıldığında bedenimde gerginliği ilk nerede hissederim?"}};
+var VIDEO_DOSYA = { D: 'assets/yeni/video/duygu-merkezi.mp4', Z: 'assets/yeni/video/zihin-merkezi.mp4', B: 'assets/yeni/video/beden-merkezi.mp4' };
+var VIDEO_KAPAK = 'assets/yeni/img/video-kapak.jpg';
+function videoGoster(k) {
+  var m = VIDEO_METIN[k], v = $('videoOynat'), y = $('videoYakinda');
+  $('videoRenk').style.background = C[k].color === '#22304A' ? '#F7F0E6' : C[k].color;
+  $('videoBaslik').textContent = m.baslik;
+  $('videoAlt').textContent = m.alt;
+  $('videoYakindaMetin').textContent = m.yakinda;
+  $('videoSoru').textContent = m.soru;
+  $('videoSoru').hidden = !m.soru;
+  y.style.setProperty('--kapak', 'url(' + VIDEO_KAPAK + ')');
+  v.pause(); v.hidden = true; y.hidden = false; y.onclick = null; y.style.cursor = ''; v.removeAttribute('src');
+  fetch(VIDEO_DOSYA[k], { method: 'HEAD' }).then(function (r) {
+    if (!r.ok) return;
+    v.poster = VIDEO_KAPAK; v.src = VIDEO_DOSYA[k]; v.hidden = false;
+    $('videoYakindaMetin').textContent = m.etiket; y.style.cursor = 'pointer';
+    y.onclick = function () { y.hidden = true; v.play(); };
+  }).catch(function () {});
+}
 function result() {
   var s = { D: 0, Z: 0, B: 0 };
   answers.forEach(function (c, i) { s[c] += Q[i].w; });
@@ -253,6 +295,7 @@ function result() {
     $('konuYorum').textContent = T.sonuc[top].yorum;
     $('konuDene').textContent = T.sonuc[top].dene;
   }
+  videoGoster(top);
   $('storyImg').src = C[top].story;
   $('bolumIpucu').textContent = C[top].ep;
 }
