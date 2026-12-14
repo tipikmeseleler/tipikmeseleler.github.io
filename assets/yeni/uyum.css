@@ -1,0 +1,40 @@
+/* Eski sayfaların içeriğini yeni tasarım diline uyarlar */
+.eski{--bg:#F7F0E6;--bg2:#EFE5D6;--card:#FFFDF9;--line:#E6DACA;--line2:#DCCDB8;--ink:#22304A;--mute:#4a5468;--dim:#6b7385;--or:#D9714E;--or2:#D9714E;--orl:#FBEEE8;--te:#307C78;--te2:#307C78;--nv:#22304A;--serif:Newsreader,Georgia,serif;--max:1280px;--r:20px;--sh:0 6px 20px rgba(34,48,74,.06)}
+body{background:#F7F0E6}
+.eski{background:#F7F0E6;color:#22304A;font-family:Manrope,system-ui,sans-serif;font-size:17px;line-height:1.65}
+.eski main{display:block}
+.eski h1,.eski h2,.eski h3{font-family:Newsreader,Georgia,serif;font-weight:500;color:#22304A;letter-spacing:-.005em}
+.eski h1{font-size:clamp(38px,5vw,58px);line-height:1.06}
+.eski h2{font-size:clamp(30px,3.4vw,46px);line-height:1.1}
+.eski h3{font-size:22px}
+.eski h1 em,.eski h2 em{color:#D9714E}
+.eski .wrap{max-width:1280px;padding:0 40px}
+.eski .kicker{color:#B4532F;font-weight:800;letter-spacing:.16em;font-size:13px}
+.eski .kicker.te{color:#307C78}
+.eski .lead{color:#4a5468;font-size:19px}
+.eski a{color:#307C78}
+.eski .btn{font-weight:700;font-size:16px;padding:15px 26px}
+.eski .btn.or{background:#D9714E}.eski .btn.or:hover{background:#B4532F}
+.eski .btn.te{background:#307C78}
+.eski .card{border-radius:20px;box-shadow:0 6px 20px rgba(34,48,74,.06)}
+/* Sayfa başlığı bölümü: yeni lacivert başlık bandının devamı */
+.eski .ph{background:#1c2537;color:#FFF8EE;padding:40px 0 72px}
+.eski .ph h1,.eski .ph h1 em{color:#FFF8EE}.eski .ph h1 em{color:#F0A182}
+.eski .ph .lead{color:#EDE6DA}
+.eski .ph .kicker,.eski .ph .kicker.te{color:#F0A182}
+.eski .ph .art img{border-radius:28px}
+.eski .ph a{color:#F0A182}
+/* Alt bilgi */
+.eski .alt-bilgi{background:#141B29;color:#cfd5e2;font-size:14px}
+.eski .alt-bilgi a{color:#cfd5e2}
+.eski .alt-bilgi a:hover{color:#F0A182}
+.eski header a,.eski header nav a{color:#FFF8EE}
+.eski header nav a[href="merkez-testi.html"]{color:#fff}
+@media (max-width:640px){
+  .eski .wrap{padding:0 20px}
+  .eski .ph{padding:24px 0 48px}
+  .eski .alt-bilgi .w{padding-left:20px!important;padding-right:20px!important}
+  .eski .ust{padding-top:56px!important}
+}
+.cookie,.cookie .btn{font-family:Manrope,system-ui,sans-serif}
+.cookie .btn.or{background:#D9714E}
