@@ -128,6 +128,33 @@
 .pr .tsat i{font-size:14px;color:#6b7385}.pr .tsat small{font-size:11px;font-weight:700;letter-spacing:.06em;color:#307C78;background:#E3F0EE;padding:4px 8px;border-radius:999px;white-space:nowrap}
 @media (max-width:900px){.pr .b1{grid-template-columns:1fr;gap:28px}.pr .msutunlar{grid-template-columns:1fr}}
 @media (max-width:640px){.pr .b1-kapak{aspect-ratio:auto;padding:20px 18px;gap:18px}.pr .b1-ikili{gap:6%;margin:4px 0}.pr .b1-ikili figure{width:44%}.pr .b1-ikili img{border-width:4px}.pr .b1-ikili figcaption{font-size:12.5px}.pr .b1-alt{font-size:21px}.pr .b1-no{font-size:36px}.pr .b1-ust .uz{display:none}}
+.pr .akis{max-width:960px;margin-top:30px}
+.pr .akis-ara,.pr .akis-satir,.pr .akis-s2{display:grid;grid-template-columns:140px 32px 72px 1fr 180px;align-items:center}
+.pr .akis-ara{min-height:52px;font-size:12px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:var(--m)}.pr .akis-ara>span:last-child{grid-column:3/6;padding-top:14px}
+.pr .akis-satir{min-height:78px;border-top:1px solid #DCCDB8}
+.pr .akis-tarih{font-size:15px;color:#8A8F9C}.pr .akis-tarih:empty:before{content:"— —";letter-spacing:.2em;color:#C9BBA6}
+.pr .akis-ray{position:relative;align-self:stretch;min-height:100%}
+.pr .akis-ray:before{content:"";position:absolute;left:50%;top:0;bottom:0;width:2px;margin-left:-1px;background:var(--m);opacity:.35}
+.pr .akis-nokta{position:absolute;left:50%;top:50%;width:14px;height:14px;margin:-7px 0 0 -7px;border-radius:50%;background:#EFE5D6;border:2px solid var(--m);box-sizing:border-box}
+.pr .akis-no{font-family:Newsreader,Georgia,serif;font-weight:400;font-size:44px;line-height:1;color:var(--m);text-align:center}
+.pr .akis-ad{font-family:Newsreader,Georgia,serif;font-size:22px;line-height:1.2}
+.pr .akis-ses{font-size:15px;font-style:italic;color:#5B6273;margin-top:4px}
+.pr .akis-durum{justify-self:end}
+.pr .etk{display:inline-flex;align-items:center;gap:6px;height:28px;padding:0 12px;border-radius:14px;font-size:12px;font-weight:600;letter-spacing:.02em;box-sizing:border-box}
+.pr .etk.hz{border:1px dashed #A99A85;color:#5f6475}.pr .etk.ck{border:1.5px solid var(--m);color:var(--m)}.pr .etk.tr,.pr .etk.yy{background:var(--m);color:#F7F0E6}
+.pr .akis-s2{--m:#8A8F9C;min-height:96px;border-top:1px solid #DCCDB8}
+.pr .akis-ray.s2:before{background:none;border-left:2px dashed #A99A85;opacity:.7;width:0}
+.pr .akis-ray.s2 .akis-nokta{border-style:dashed;border-color:#A99A85}
+.pr .s2-kart{grid-column:3/6;display:flex;flex-direction:column;gap:4px;padding:16px 20px;border:1px dashed #C9BBA6;border-radius:16px;color:#6b7385}
+.pr .s2-kart b{font-size:12px;letter-spacing:.14em;color:#B4532F}.pr .s2-kart span{font-family:Newsreader,Georgia,serif;font-size:22px;color:#22304A;opacity:.8}.pr .s2-kart em{color:#B4532F}
+.pr .akis-cember{position:absolute;right:40px;top:0;width:170px;height:170px}
+@media (max-width:1023px){.pr .akis-cember{display:none}}
+@media (max-width:720px){.pr .akis-satir{grid-template-columns:24px 48px 1fr;row-gap:8px;padding:0;min-height:0}.pr .akis-satir>div{padding-top:14px}.pr .akis-durum{padding-bottom:14px}
+.pr .akis-tarih{grid-column:3;grid-row:2;font-size:13px}.pr .akis-tarih:empty{display:none}
+.pr .akis-ray{grid-column:1;grid-row:1/3}.pr .akis-no{grid-column:2;grid-row:1/3;font-size:36px}.pr .akis-satir>div{grid-column:3;grid-row:1}
+.pr .akis-durum{grid-column:3;grid-row:2;justify-self:start}.pr .akis-ad{font-size:20px}.pr .akis-ses{font-size:14px}
+.pr .akis-ara{grid-template-columns:24px 1fr;min-height:44px}.pr .akis-ara>span:first-child{display:none}.pr .akis-ara>span:last-child{grid-column:2;padding:14px 0 0 0}
+.pr .akis-s2{grid-template-columns:24px 1fr;column-gap:0}.pr .akis-s2>span:first-child{display:none}.pr .s2-kart{grid-column:2;margin:14px 0 0 10px}.pr .s2-kart span{font-size:19px}}
 @media (max-width:820px){.pr .adim{grid-template-columns:1fr}.pr .bolum{grid-template-columns:1fr}.pr .koc-ikili{flex-basis:100%}}
 </style>
 </head>
@@ -149,9 +176,9 @@
 </nav>
 </header>
 <div class="w hero-sade">
-<div class="et" style="color:#F0A182">ENNEAGRAM SERİSİ</div>
-<h1 style="font-size:56px; line-height:1.08; margin-bottom:22px">Bölümler</h1>
-<p style="font-size:19px; line-height:1.6; margin:0; color:#EDE6DA; max-width:640px">Her bölümde bir tipi ya da temel bir kavramı, gündelik hayatın tipik meseleleri üzerinden konuşuyoruz.</p>
+<div class="et" style="color:#F0A182">BÖLÜMLER · SEZON 1</div>
+<h1 style="font-size:56px; line-height:1.08; margin-bottom:22px">Sezon 1: Tanışma</h1>
+<p style="font-size:19px; line-height:1.6; margin:0; color:#EDE6DA; max-width:640px">Enneagram'a giriş ve dokuz tipin her biri için ayrı bir bölüm: Tipik Meseleler'in ilk sezonu.</p>
 </div>
 </section>
 <section>
@@ -167,7 +194,8 @@
 </div>
 <div class="b1-ic">
 <span class="rozet">Çok yakında yayında</span>
-<h2 style="font-size:44px; line-height:1.08; margin:14px 0 12px">Bölüm 1 · Enneagram'a Giriş</h2>
+<div style="font-size:13px; font-weight:800; letter-spacing:.14em; color:#6b7385; margin-top:16px">SEZON 1 · BÖLÜM 1</div>
+<h2 style="font-size:44px; line-height:1.08; margin:6px 0 12px">Enneagram'a Giriş</h2>
 <p style="margin:0; line-height:1.6; color:#4a5468; font-size:17px">Neden hep aynı yerde takılıyoruz? Mizaç, karakter ve üç merkez üzerine Nilay ve Yiğit'in ilk sohbeti. Yaklaşık 40 dakika.</p>
 <div class="b1-liste"><b>Bu bölümde neler var?</b><ul><li>Psikolojik DNA&#x27;nın kodları</li><li>Neden hep aynı hataları yapıyorum?</li><li>7&#x27;sinde ve 70&#x27;inde mizaç</li><li>Karakterlerimiz değişir mi?</li><li>Güçlü mü özgür mü olmak?</li><li>Sizi siz yapan değerler neler?</li><li>Her bir “tip” tek kelimeyle anlatılırsa…</li></ul></div>
 <div class="b1-abone">
@@ -179,14 +207,16 @@
 </div>
 </div>
 </section>
-<section style="background:#EFE5D6">
-<div class="w">
-<div style="display:flex; flex-wrap:wrap; gap:20px 40px; align-items:flex-end; justify-content:space-between">
-<div style="max-width:640px"><div class="et">SIRADA</div><h2 style="font-size:44px; line-height:1.1; margin-bottom:12px">Dokuz tip, tek tek.</h2>
-<p style="margin:0; font-size:17px; line-height:1.6; color:#4a5468">Her tipi kendi bölümünde, gündelik bir mesele üzerinden konuşacağız. Her tipin yanında, onun en çok neyi aradığı yazıyor.</p></div>
-<a href="enneagram.html#dokuz-tip" style="font-weight:700">Dokuz tip hakkında daha fazlası →</a>
+<section style="background:#EFE5D6" id="yayin-akisi">
+<div class="w" style="position:relative">
+<svg class="akis-cember" viewBox="0 0 200 200" aria-hidden="true"><circle cx="100" cy="100" r="88" fill="none" stroke="#DCCDB8" stroke-width="1.5"/><polyline fill="none" stroke="#DCCDB8" stroke-width="1.5" points="100.0,12.0 176.2,144.0 23.8,144.0 100.0,12.0"/><polyline fill="none" stroke="#DCCDB8" stroke-width="1.5" points="156.6,32.6 130.1,182.7 186.7,84.7 43.4,32.6 69.9,182.7 13.3,84.7 156.6,32.6"/></svg>
+<div style="max-width:640px"><div class="et">SEZON 1 · YAYIN AKIŞI</div><h2 style="font-size:44px; line-height:1.1; margin-bottom:12px">Dokuz iç ses, dokuz bölüm.</h2>
+<p style="margin:0 0 12px; font-size:17px; line-height:1.6; color:#4a5468">Her tipi kendi bölümünde, gündelik bir mesele üzerinden konuşacağız. Hazırlıklara Tip 2 ile başladık; yayın tarihleri belli oldukça burada ve YouTube'da duyuracağız.</p>
+<a href="https://www.youtube.com/@TipikMeseleler?sub_confirmation=1" target="_blank" rel="noopener" style="font-weight:600; font-size:15px">Yeni bölümler yayınlanınca haberiniz olsun: YouTube'da abone olun →</a></div>
+<div class="akis"><div class="akis-ara" style="--m:#B4532F"><span></span><span class="akis-ray"></span><span>Duygu merkezi · 2 · 3 · 4</span></div><div class="akis-satir" style="--m:#B4532F"><span class="akis-tarih"></span><span class="akis-ray"><i class="akis-nokta"></i></span><b class="akis-no">2</b><div><div class="akis-ad">Tip 2 · İhtiyaç duyulmak</div><div class="akis-ses">“Sen söyle, ben hallederim.”</div></div><span class="akis-durum"><span class="etk hz">Hazırlanıyor</span></span></div><div class="akis-satir" style="--m:#B4532F"><span class="akis-tarih"></span><span class="akis-ray"><i class="akis-nokta"></i></span><b class="akis-no">3</b><div><div class="akis-ad">Tip 3 · Başarı</div><div class="akis-ses">“Önce şu işi bitireyim.”</div></div><span class="akis-durum"><span class="etk hz">Hazırlanıyor</span></span></div><div class="akis-satir" style="--m:#B4532F"><span class="akis-tarih"></span><span class="akis-ray"><i class="akis-nokta"></i></span><b class="akis-no">4</b><div><div class="akis-ad">Tip 4 · Özgünlük</div><div class="akis-ses">“Beni anlayan var mı?”</div></div><span class="akis-durum"><span class="etk hz">Hazırlanıyor</span></span></div><div class="akis-ara" style="--m:#307C78"><span></span><span class="akis-ray"></span><span>Zihin merkezi · 5 · 6 · 7</span></div><div class="akis-satir" style="--m:#307C78"><span class="akis-tarih"></span><span class="akis-ray"><i class="akis-nokta"></i></span><b class="akis-no">5</b><div><div class="akis-ad">Tip 5 · Bilgi</div><div class="akis-ses">“Önce bir anlayayım.”</div></div><span class="akis-durum"><span class="etk hz">Hazırlanıyor</span></span></div><div class="akis-satir" style="--m:#307C78"><span class="akis-tarih"></span><span class="akis-ray"><i class="akis-nokta"></i></span><b class="akis-no">6</b><div><div class="akis-ad">Tip 6 · Güven</div><div class="akis-ses">“Ya ters giderse?”</div></div><span class="akis-durum"><span class="etk hz">Hazırlanıyor</span></span></div><div class="akis-satir" style="--m:#307C78"><span class="akis-tarih"></span><span class="akis-ray"><i class="akis-nokta"></i></span><b class="akis-no">7</b><div><div class="akis-ad">Tip 7 · Macera</div><div class="akis-ses">“Başka ne yapabiliriz?”</div></div><span class="akis-durum"><span class="etk hz">Hazırlanıyor</span></span></div><div class="akis-ara" style="--m:#22304A"><span></span><span class="akis-ray"></span><span>Beden merkezi · 8 · 9 · 1</span></div><div class="akis-satir" style="--m:#22304A"><span class="akis-tarih"></span><span class="akis-ray"><i class="akis-nokta"></i></span><b class="akis-no">8</b><div><div class="akis-ad">Tip 8 · Güç</div><div class="akis-ses">“Lafı dolandırmayalım.”</div></div><span class="akis-durum"><span class="etk hz">Hazırlanıyor</span></span></div><div class="akis-satir" style="--m:#22304A"><span class="akis-tarih"></span><span class="akis-ray"><i class="akis-nokta"></i></span><b class="akis-no">9</b><div><div class="akis-ad">Tip 9 · Huzur</div><div class="akis-ses">“Siz karar verin.”</div></div><span class="akis-durum"><span class="etk hz">Hazırlanıyor</span></span></div><div class="akis-satir" style="--m:#22304A"><span class="akis-tarih"></span><span class="akis-ray"><i class="akis-nokta"></i></span><b class="akis-no">1</b><div><div class="akis-ad">Tip 1 · Doğruluk</div><div class="akis-ses">“Bunun doğru bir yolu var.”</div></div><span class="akis-durum"><span class="etk hz">Hazırlanıyor</span></span></div>
+<div class="akis-s2"><span></span><span class="akis-ray s2"><i class="akis-nokta"></i></span><div class="s2-kart"><b>SEZON 2</b><span>Önce tanışalım. Sonra… <em>Enneagram ve aşk.</em></span></div></div>
 </div>
-<div class="msutunlar"><div class="msutun" style="border-top:4px solid #B4532F"><div class="mbas" style="color:#B4532F">Duygu merkezi</div><div class="tsat"><b style="color:#B4532F">2</b><div><span>İhtiyaç duyulmak</span><i>“Sen söyle, ben hallederim.”</i></div><small>Hazırlanıyor</small></div><div class="tsat"><b style="color:#B4532F">3</b><div><span>Başarı</span><i>“Önce şu işi bitireyim.”</i></div><small>Hazırlanıyor</small></div><div class="tsat"><b style="color:#B4532F">4</b><div><span>Özgünlük</span><i>“Beni gerçekten anlayan var mı?”</i></div><small>Hazırlanıyor</small></div></div><div class="msutun" style="border-top:4px solid #307C78"><div class="mbas" style="color:#307C78">Zihin merkezi</div><div class="tsat"><b style="color:#307C78">5</b><div><span>Bilgi</span><i>“Önce bir anlayayım.”</i></div><small>Hazırlanıyor</small></div><div class="tsat"><b style="color:#307C78">6</b><div><span>Güven</span><i>“Ya ters giderse?”</i></div><small>Hazırlanıyor</small></div><div class="tsat"><b style="color:#307C78">7</b><div><span>Macera</span><i>“Başka ne yapabiliriz?”</i></div><small>Hazırlanıyor</small></div></div><div class="msutun" style="border-top:4px solid #22304A"><div class="mbas" style="color:#22304A">Beden merkezi</div><div class="tsat"><b style="color:#22304A">8</b><div><span>Güç</span><i>“Lafı dolandırmayalım.”</i></div><small>Hazırlanıyor</small></div><div class="tsat"><b style="color:#22304A">9</b><div><span>Huzur</span><i>“Siz karar verin.”</i></div><small>Hazırlanıyor</small></div><div class="tsat"><b style="color:#22304A">1</b><div><span>Doğruluk</span><i>“Bunun doğru bir yolu var.”</i></div><small>Hazırlanıyor</small></div></div></div>
+<p style="margin:22px 0 0; font-size:15px"><a href="enneagram.html#dokuz-tip" style="font-weight:700">Dokuz tip hakkında daha fazlası →</a></p>
 </div>
 </section>
 <section>
