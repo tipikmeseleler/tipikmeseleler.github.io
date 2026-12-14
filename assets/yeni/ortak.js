@@ -111,3 +111,25 @@
     }).catch(function () {});
   });
 })();
+
+/* Sosyal medya: "Bizi takip edin" etiketi ve erişilebilir adlar */
+(function () {
+  var ADLAR = { 'instagram.com': 'Instagram', 'youtube.com': 'YouTube', 'tiktok.com': 'TikTok', 'x.com': 'X' };
+  var secici = 'a[href*="instagram.com/tipikmeseleler"],a[href*="youtube.com/@TipikMeseleler"],a[href*="tiktok.com/@tipikmeseleler"],a[href*="x.com/tipikmeseleler"]';
+  var gruplar = [];
+  document.querySelectorAll(secici).forEach(function (a) {
+    a.target = '_blank'; a.rel = 'noopener';
+    if (!a.getAttribute('aria-label')) {
+      for (var k in ADLAR) if (a.href.indexOf(k) > -1) { a.setAttribute('aria-label', ADLAR[k] + "'da Tipik Meseleler (yeni sekmede açılır)"); break; }
+    }
+    var p = a.parentNode;
+    if (p.querySelectorAll(secici).length >= 3 && gruplar.indexOf(p) < 0) gruplar.push(p);
+  });
+  gruplar.forEach(function (p) {
+    if (p.querySelector('.takip-et')) return;
+    var e = document.createElement('span');
+    e.className = 'takip-et';
+    e.textContent = 'Bizi takip edin';
+    p.insertBefore(e, p.firstChild);
+  });
+})();
