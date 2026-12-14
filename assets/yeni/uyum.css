@@ -14,7 +14,7 @@ body{background:#F7F0E6}
 .eski .lead{color:#4a5468;font-size:19px}
 .eski a{color:#307C78}
 .eski .btn{font-weight:700;font-size:16px;padding:15px 26px}
-.eski .btn.or{background:#D9714E}.eski .btn.or:hover{background:#B4532F}
+.eski .btn.or{background:#B4532F}.eski .btn.or:hover{background:#9A4426}
 .eski .btn.te{background:#307C78}
 .eski .card{border-radius:20px;box-shadow:0 6px 20px rgba(34,48,74,.06)}
 /* Sayfa başlığı bölümü: yeni lacivert başlık bandının devamı */
@@ -37,4 +37,4 @@ body{background:#F7F0E6}
   .eski .ust{padding-top:56px!important}
 }
 .cookie,.cookie .btn{font-family:Manrope,system-ui,sans-serif}
-.cookie .btn.or{background:#D9714E}
+.cookie .btn.or{background:#B4532F}
