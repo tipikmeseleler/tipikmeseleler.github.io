@@ -17,7 +17,7 @@
 <link rel="apple-touch-icon" href="assets/img/apple-touch-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,500;1,6..72,400&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="assets/yeni/ortak.css?v=7">
+<link rel="stylesheet" href="assets/yeni/ortak.css?v=8">
 <style>
 body{background:#F7F0E6;color:#22304A;font-family:Manrope,system-ui,sans-serif}
 a{color:#22304A}
@@ -34,7 +34,11 @@ p{margin:0}
 .metin{font-size:15.5px;line-height:1.55;color:#4a5468}
 .uc{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
 .uc div{border-radius:14px;padding:12px 10px;display:flex;flex-direction:column;gap:4px;color:#fff}
-.uc b{font-size:13px}.uc span{font-size:12px;opacity:.9}
+.uc b{font-size:14px}.uc small{font-size:11px;font-weight:700;letter-spacing:.04em;opacity:.85}.uc span{font-size:12.5px;line-height:1.3;font-family:Newsreader,Georgia,serif;font-style:italic;opacity:.95}
+.merak{font-size:13.5px;line-height:1.45;color:#4a5468;margin:-8px 0 0;text-align:center}
+.ozet{background:#FFFDF9;border:1px solid #DCCDB8;border-radius:14px;padding:12px 16px}
+.ozet summary{cursor:pointer;font-weight:700;font-size:14.5px;color:#22304A}.ozet summary span{font-weight:500;color:#6b7385}
+.ozet p{font-size:14.5px;line-height:1.55;color:#4a5468;margin:10px 0 8px}.ozet a{font-size:14px;font-weight:700}
 .dugme{display:block;width:100%;border:0;cursor:pointer;background:#22304A;color:#F7F0E6;border-radius:16px;padding:18px 20px;font:700 18px Manrope,system-ui,sans-serif;text-align:center;text-decoration:none}
 .ilerleme{display:flex;flex-direction:column;gap:8px}
 .ilerleme .satir{display:flex;justify-content:space-between;font-size:12.5px;font-weight:600;color:#6b7385}
@@ -71,6 +75,10 @@ p{margin:0}
 .story button{border:0;cursor:pointer;background:#F7F0E6;color:#22304A;border-radius:999px;padding:10px 14px;font:700 14px Manrope,system-ui,sans-serif}
 .baglanti{text-decoration:none;background:#FFFDF9;border:1px solid #DCCDB8;border-radius:14px;padding:14px 16px;display:flex;flex-direction:column;gap:3px}
 .baglanti b{font-size:15px}.baglanti small{font-size:12.5px;color:#6b7385}
+.kopru{text-decoration:none;position:relative;background:#22304A;color:#F7F0E6;border-radius:18px;padding:22px 20px;display:flex;flex-direction:column;gap:8px}
+.kopru b{font-family:Newsreader,Georgia,serif;font-weight:500;font-size:23px;line-height:1.2;padding-right:70px}.kopru p{font-size:14.5px;line-height:1.55;color:#dfe3ec;margin:0}
+.kopru .kopru-dugme{align-self:flex-start;margin-top:6px;background:#D9714E;color:#fff;font-weight:700;font-size:14.5px;padding:12px 18px;border-radius:999px}
+.kopru .yakinda-rozet{position:absolute;top:18px;right:18px;font-size:11px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;background:rgba(247,240,230,.15);color:#F0A182;padding:5px 9px;border-radius:999px}
 .koyu{text-decoration:none;background:#22304A;color:#F7F0E6;border-radius:16px;padding:18px;display:flex;flex-direction:column;gap:4px}
 .koyu b{font-size:17px}.koyu small{font-size:13px;color:#cfd5e2}
 .yeniden{background:none;border:0;cursor:pointer;font:600 14px Manrope,system-ui,sans-serif;text-decoration:underline;color:#22304A}
@@ -96,17 +104,19 @@ p{margin:0}
   </div>
 
   <div id="giris" style="display:flex;flex-direction:column;gap:20px">
-    <div class="etiket" id="girisEtiket">ÜCRETSİZ · 7 SORU · YAKLAŞIK 2 DAKİKA</div>
+    <div class="etiket" id="girisEtiket">ÜCRETSİZ · 7 SORU · 2 DAKİKA · KAYIT YOK</div>
     <div id="konuKutu" hidden style="display:flex;gap:12px;align-items:center;background:#FFFDF9;border:1px solid #DCCDB8;border-radius:14px;padding:10px"><img id="konuFoto" src="" alt="" style="width:64px;height:64px;object-fit:cover;border-radius:10px;flex:none"><div style="display:flex;flex-direction:column;gap:2px"><small style="font-size:11px;font-weight:700;letter-spacing:.12em;color:#B4532F" id="konuNo"></small><b style="font-family:Newsreader,Georgia,serif;font-weight:500;font-size:18px;line-height:1.25" id="konuAd"></b></div></div>
     <h1 id="girisBaslik">Hangi merkezden bakıyorsunuz?</h1>
-    <p class="metin" id="girisMetin">Enneagram'daki dokuz tip üç merkezde toplanır: duygu, zihin ve beden. Bu kısa test baskın merkezinize dair bir ipucu verir. Tipinizi söylemez, nereden başlayacağınızı gösterir.</p>
+    <p class="metin" id="girisMetin">Enneagram'daki dokuz tip üç merkezde toplanır. Bu test tipinizi değil, merkezinizi gösterir: keşfin ilk durağı.</p>
     <div class="uc">
-      <div style="background:#D9714E"><b>Duygu</b><span>ilgi arar</span></div>
-      <div style="background:#307C78"><b>Zihin</b><span>güven arar</span></div>
-      <div style="background:#22304A;color:#F7F0E6"><b>Beden</b><span>bağımsızlık arar</span></div>
+      <div style="background:#B4532F"><b>Duygu</b><small>Tip 2 · 3 · 4</small><span>“Beni gerçekten görüyorlar mı?”</span></div>
+      <div style="background:#307C78"><b>Zihin</b><small>Tip 5 · 6 · 7</small><span>“Burada güvende miyim?”</span></div>
+      <div style="background:#22304A;color:#F7F0E6"><b>Beden</b><small>Tip 8 · 9 · 1</small><span>“Kendi alanım korunuyor mu?”</span></div>
     </div>
-    <button class="dugme" id="basla">Teste başlayın →</button>
-    <p class="soluk">E-posta istemiyoruz. Cevaplarınız yalnızca tarayıcınızda işlenir, hiçbir yere kaydedilmez.</p>
+    <button class="dugme" id="basla">Merkezimi bul →</button>
+    <p class="merak">Tipiniz büyük olasılıkla çıkan merkezdeki üç tipten biri; onları bölümlerde tek tek açıyoruz.</p>
+    <details class="ozet"><summary>Enneagram nedir? <span>(20 sn)</span></summary><p>Enneagram, insanların dünyaya dokuz farklı yerden baktığını anlatan bir kişilik modelidir. Dokuz tip üç merkezde toplanır: Duygu, Zihin ve Beden. Bu test tipinizi değil, tepkilerinizin en çok hangi merkezden geldiğini gösterir; bir etiket değil, ilk ipucudur.</p><a href="enneagram.html">Devamını okuyun →</a></details>
+    <p class="soluk">E-posta ya da kayıt yok. Cevaplarınız yalnızca cihazınızda kalır. Bu bir ipucudur, teşhis değil.</p>
   </div>
 
   <div id="soru" hidden style="display:flex;flex-direction:column;gap:18px">
@@ -125,6 +135,13 @@ p{margin:0}
     <div class="puanlar" id="puanlar"></div>
     <div id="konuSonuc" hidden style="background:#FFFDF9;border:1.5px solid #D9714E;border-radius:16px;padding:16px;display:flex;flex-direction:column;gap:8px"><small style="font-size:11px;font-weight:700;letter-spacing:.12em;color:#B4532F" id="konuSonucEtiket"></small><p style="font-size:15px;line-height:1.5" id="konuYorum"></p><p style="font-size:14px;line-height:1.5;color:#4a5468"><b style="color:#22304A">Bu hafta deneyin: </b><span id="konuDene"></span></p></div>
     <div id="kartlar" style="display:flex;flex-direction:column;gap:14px"></div>
+    <a href="tipini-kesfet.html" class="kopru" id="kopru">
+      <span class="yakinda-rozet">Yakında</span>
+      <b>Merkeziniz belli oldu, sırada tipiniz var.</b>
+      <p><span id="kopruMerkez">Bu</span> merkezde üç tip var: <span id="kopruTipler"></span>. Hangisine daha yakın olduğunuzu netleştirmek için Nilay ve Yiğit'in hazırladığı 99 soruluk kapsamlı testi çözebilirsiniz.</p>
+      <p>Cevaplarınızı bir algoritma değil, iki koç okur ve size kişisel bir raporla döner.</p>
+      <span class="kopru-dugme">Kapsamlı teste göz atın →</span>
+    </a>
     <div class="video" id="videoAlan">
       <div class="renk" id="videoRenk"></div>
       <p class="vb" id="videoBaslik"></p>
@@ -150,13 +167,12 @@ p{margin:0}
       </div>
     </div>
     <a href="bolum-enneagrama-giris.html" class="baglanti"><b>▶ Bu merkezi anlattığımız bölümü izleyin</b><small id="bolumIpucu"></small></a>
-    <a href="tipini-kesfet.html" class="koyu"><b>Tipinizi netleştirmek ister misiniz? →</b><small>Kapsamlı testte cevaplarınızı bir algoritma değil, iki koç okur.</small></a>
     <button class="yeniden" id="yeniden">Testi yeniden yapın</button>
     <a href="index.html#meseleler" style="text-align:center;font-size:14px;font-weight:600">Diğer tipik meselelere göz atın</a>
   </div>
 </div>
 
-<script src="assets/yeni/ortak.js?v=7"></script>
+<script src="assets/yeni/ortak.js?v=8"></script>
 <script src="assets/yeni/testler.js?v=3"></script>
 <script>
 var Q = [
@@ -275,6 +291,8 @@ function result() {
   $('sonucBaslik').textContent = shown.length > 1
     ? C[shown[0]].short + ' ve ' + C[shown[1]].short.toLowerCase() + ' merkezi arasında gidip geliyor olabilirsiniz.'
     : 'Baskın merkeziniz: ' + C[top].name.toLowerCase() + '.';
+  $('kopruMerkez').textContent = C[top].short;
+  $('kopruTipler').textContent = C[top].types.split(' · ').join(', ').replace(/, (\d)$/, ' ve $1');
   var p = $('puanlar'); p.innerHTML = '';
   ['D', 'Z', 'B'].forEach(function (k) {
     var r = el('div', 'puan'); r.appendChild(el('span', '', C[k].short));
