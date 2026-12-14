@@ -36,6 +36,8 @@
     ['Koçlarımız', '#koclar'], ['Bireysel koçluk', sayfa('bireysel-kocluk.html')],
     ['Enneagram Programı', sayfa('grup-egitimleri.html')], ['İletişim', sayfa('iletisim.html')]
   ];
+  ogeler = ogeler.map(function (o) { return (o[1].charAt(0) === '#' && !document.querySelector(o[1])) ? [o[0], (canli ? 'index.html' : 'index.html') + o[1]] : o; });
+  if (!canli && document.querySelector('a[href="merkez-testi.html"]')) { canli = true; }
   var logo = (document.querySelector('.ana header img') || {}).src || '';
   var bar = document.createElement('div');
   bar.className = 'm-cubuk';
@@ -61,7 +63,7 @@
   cek.querySelector('.m-kapat').addEventListener('click', kapat);
   cek.addEventListener('click', function (e) { if (e.target === cek || e.target.closest('.m-oge,.m-buyuk')) kapat(); });
   document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && cek.classList.contains('acik')) kapat(); });
-  bar.querySelector('.m-logo').addEventListener('click', function (e) { e.preventDefault(); window.scrollTo({ top: 0, behavior: 'smooth' }); });
+  bar.querySelector('.m-logo').addEventListener('click', function (e) { if (!document.getElementById('merkez-serit')) { this.href = 'index.html'; return; } e.preventDefault(); window.scrollTo({ top: 0, behavior: 'smooth' }); });
   var son = window.scrollY;
   window.addEventListener('scroll', function () {
     var y = window.scrollY;
