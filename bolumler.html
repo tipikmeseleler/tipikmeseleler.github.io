@@ -129,6 +129,8 @@
 @media (max-width:900px){.pr .b1{grid-template-columns:1fr;gap:28px}.pr .msutunlar{grid-template-columns:1fr}}
 @media (max-width:640px){.pr .b1-kapak{aspect-ratio:auto;padding:20px 18px;gap:18px}.pr .b1-ikili{gap:6%;margin:4px 0}.pr .b1-ikili figure{width:44%}.pr .b1-ikili img{border-width:4px}.pr .b1-ikili figcaption{font-size:12.5px}.pr .b1-alt{font-size:21px}.pr .b1-no{font-size:36px}.pr .b1-ust .uz{display:none}}
 .pr .akis{max-width:960px;margin-top:30px}
+.pr .b1-kapak2{position:relative;align-self:center}.pr .b1-kapak2 img{display:block;width:100%;height:auto;aspect-ratio:16/9;object-fit:cover;border-radius:20px;box-shadow:0 18px 40px rgba(34,48,74,.18)}
+.pr .b1-etiket{position:absolute;right:16px;top:16px;height:30px;padding:0 14px;display:flex;align-items:center;border-radius:15px;background:rgba(12,16,26,.72);color:#F7F0E6;font:700 13px Manrope,sans-serif}
 .pr .akis-ara,.pr .akis-satir,.pr .akis-s2{display:grid;grid-template-columns:140px 32px 72px 1fr 180px;align-items:center}
 .pr .akis-ara{min-height:52px;font-size:12px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:var(--m)}.pr .akis-ara>span:last-child{grid-column:3/6;padding-top:14px}
 .pr .akis-satir{min-height:78px;border-top:1px solid #DCCDB8}
@@ -139,7 +141,12 @@
 .pr .akis-no{font-family:Newsreader,Georgia,serif;font-weight:400;font-size:44px;line-height:1;color:var(--m);text-align:center}
 .pr .akis-ad{font-family:Newsreader,Georgia,serif;font-size:22px;line-height:1.2}
 .pr .akis-ses{font-size:15px;font-style:italic;color:#5B6273;margin-top:4px}
-.pr .akis-durum{justify-self:end}
+.pr .akis-durum{justify-self:end;display:flex;align-items:center;gap:10px}
+.pr .oynat{flex:none;width:40px;height:40px;border-radius:50%;display:inline-flex;align-items:center;justify-content:center;border:1.5px dashed #B9AA94;color:#B9AA94;opacity:.75;cursor:not-allowed;text-decoration:none;transition:transform .2s,box-shadow .2s}
+.pr .oynat svg{width:16px;height:16px;fill:currentColor;margin-left:2px}
+.pr .oynat.acik{border:0;background:var(--m);color:#F7F0E6;opacity:1;cursor:pointer;box-shadow:0 6px 16px rgba(34,48,74,.18)}
+.pr .oynat.acik:hover{transform:scale(1.08)}
+.pr .akis-satir.yayinda .akis-nokta{background:var(--m)}
 .pr .etk{display:inline-flex;align-items:center;gap:6px;height:28px;padding:0 12px;border-radius:14px;font-size:12px;font-weight:600;letter-spacing:.02em;box-sizing:border-box}
 .pr .etk.hz{border:1px dashed #A99A85;color:#5f6475}.pr .etk.ck{border:1.5px solid var(--m);color:var(--m)}.pr .etk.tr,.pr .etk.yy{background:var(--m);color:#F7F0E6}
 .pr .akis-s2{--m:#8A8F9C;min-height:96px;border-top:1px solid #DCCDB8}
@@ -184,21 +191,15 @@
 <section>
 <div class="w">
 <div class="b1">
-<div class="b1-kapak" role="img" aria-label="Bölüm 1: Nilay Yılmaz Durmaz ve Yiğit Albayrak">
-<div class="b1-ust"><img src="assets/yeni/img/logo-ikon.png" alt=""><span><span class="uz">TİPİK MESELELER · </span>ENNEAGRAM SERİSİ</span></div>
-<div class="b1-ikili">
-<figure><img src="assets/yeni/img/nilay-bolum1.jpg" alt="" style="border-color:#D9714E"><figcaption>Nilay Yılmaz Durmaz</figcaption></figure>
-<figure><img src="assets/yeni/img/yigit-bolum1.jpg" alt="" style="border-color:#307C78"><figcaption>Yiğit Albayrak</figcaption></figure>
-</div>
-<div class="b1-alt"><span class="b1-no">01</span><span>Enneagram'a Giriş</span></div>
-</div>
+<div class="b1-kapak2"><img src="assets/yeni/img/bolum1-kapak.jpg" alt="Bölüm 1 kapağı: Neden hep aynı yerde takılıyoruz? Enneagram'a Giriş, Nilay Yılmaz Durmaz ve Yiğit Albayrak" width="1600" height="900"><span class="b1-etiket" id="b1Etiket">Yayına hazırlanıyor</span></div>
+
 <div class="b1-ic">
-<span class="rozet">Çok yakında yayında</span>
+<span class="rozet" id="b1Rozet">Yayına hazırlanıyor</span>
 <div style="font-size:13px; font-weight:800; letter-spacing:.14em; color:#6b7385; margin-top:16px">SEZON 1 · BÖLÜM 1</div>
 <h2 style="font-size:44px; line-height:1.08; margin:6px 0 12px">Enneagram'a Giriş</h2>
 <p style="margin:0; line-height:1.6; color:#4a5468; font-size:17px">Neden hep aynı yerde takılıyoruz? Mizaç, karakter ve üç merkez üzerine Nilay ve Yiğit'in ilk sohbeti. Yaklaşık 40 dakika.</p>
 <div class="b1-liste"><b>Bu bölümde neler var?</b><ul><li>Psikolojik DNA&#x27;nın kodları</li><li>Neden hep aynı hataları yapıyorum?</li><li>7&#x27;sinde ve 70&#x27;inde mizaç</li><li>Karakterlerimiz değişir mi?</li><li>Güçlü mü özgür mü olmak?</li><li>Sizi siz yapan değerler neler?</li><li>Her bir “tip” tek kelimeyle anlatılırsa…</li></ul></div>
-<div class="b1-abone">
+<div class="b1-abone" id="b1Abone">
 <b>Yayınlandığı an haberiniz olsun.</b>
 <a class="btn c" href="https://www.youtube.com/@TipikMeseleler?sub_confirmation=1" target="_blank" rel="noopener" style="color:#22304A; display:inline-flex; align-items:center; gap:10px; padding:13px 20px; font-size:15px"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10.3 21a1.94 1.94 0 0 0 3.4 0"/></svg>YouTube'da abone olun, bildirimi açın</a>
 <small>Kanal yeni; ilk bölüm yayınlanınca bildirim size gelir.</small>
@@ -213,7 +214,7 @@
 <div style="max-width:640px"><div class="et">SEZON 1 · YAYIN AKIŞI</div><h2 style="font-size:44px; line-height:1.1; margin-bottom:12px">Dokuz iç ses, dokuz bölüm.</h2>
 <p style="margin:0 0 12px; font-size:17px; line-height:1.6; color:#4a5468">Her tipi kendi bölümünde, gündelik bir mesele üzerinden konuşacağız. Hazırlıklara Tip 2 ile başladık; yayın tarihleri belli oldukça burada ve YouTube'da duyuracağız.</p>
 <a href="https://www.youtube.com/@TipikMeseleler?sub_confirmation=1" target="_blank" rel="noopener" style="font-weight:600; font-size:15px">Yeni bölümler yayınlanınca haberiniz olsun: YouTube'da abone olun →</a></div>
-<div class="akis"><div class="akis-ara" style="--m:#B4532F"><span></span><span class="akis-ray"></span><span>Duygu merkezi · 2 · 3 · 4</span></div><div class="akis-satir" style="--m:#B4532F"><span class="akis-tarih"></span><span class="akis-ray"><i class="akis-nokta"></i></span><b class="akis-no">2</b><div><div class="akis-ad">Tip 2 · İhtiyaç duyulmak</div><div class="akis-ses">“Sen söyle, ben hallederim.”</div></div><span class="akis-durum"><span class="etk hz">Hazırlanıyor</span></span></div><div class="akis-satir" style="--m:#B4532F"><span class="akis-tarih"></span><span class="akis-ray"><i class="akis-nokta"></i></span><b class="akis-no">3</b><div><div class="akis-ad">Tip 3 · Başarı</div><div class="akis-ses">“Önce şu işi bitireyim.”</div></div><span class="akis-durum"><span class="etk hz">Hazırlanıyor</span></span></div><div class="akis-satir" style="--m:#B4532F"><span class="akis-tarih"></span><span class="akis-ray"><i class="akis-nokta"></i></span><b class="akis-no">4</b><div><div class="akis-ad">Tip 4 · Özgünlük</div><div class="akis-ses">“Beni anlayan var mı?”</div></div><span class="akis-durum"><span class="etk hz">Hazırlanıyor</span></span></div><div class="akis-ara" style="--m:#307C78"><span></span><span class="akis-ray"></span><span>Zihin merkezi · 5 · 6 · 7</span></div><div class="akis-satir" style="--m:#307C78"><span class="akis-tarih"></span><span class="akis-ray"><i class="akis-nokta"></i></span><b class="akis-no">5</b><div><div class="akis-ad">Tip 5 · Bilgi</div><div class="akis-ses">“Önce bir anlayayım.”</div></div><span class="akis-durum"><span class="etk hz">Hazırlanıyor</span></span></div><div class="akis-satir" style="--m:#307C78"><span class="akis-tarih"></span><span class="akis-ray"><i class="akis-nokta"></i></span><b class="akis-no">6</b><div><div class="akis-ad">Tip 6 · Güven</div><div class="akis-ses">“Ya ters giderse?”</div></div><span class="akis-durum"><span class="etk hz">Hazırlanıyor</span></span></div><div class="akis-satir" style="--m:#307C78"><span class="akis-tarih"></span><span class="akis-ray"><i class="akis-nokta"></i></span><b class="akis-no">7</b><div><div class="akis-ad">Tip 7 · Macera</div><div class="akis-ses">“Başka ne yapabiliriz?”</div></div><span class="akis-durum"><span class="etk hz">Hazırlanıyor</span></span></div><div class="akis-ara" style="--m:#22304A"><span></span><span class="akis-ray"></span><span>Beden merkezi · 8 · 9 · 1</span></div><div class="akis-satir" style="--m:#22304A"><span class="akis-tarih"></span><span class="akis-ray"><i class="akis-nokta"></i></span><b class="akis-no">8</b><div><div class="akis-ad">Tip 8 · Güç</div><div class="akis-ses">“Lafı dolandırmayalım.”</div></div><span class="akis-durum"><span class="etk hz">Hazırlanıyor</span></span></div><div class="akis-satir" style="--m:#22304A"><span class="akis-tarih"></span><span class="akis-ray"><i class="akis-nokta"></i></span><b class="akis-no">9</b><div><div class="akis-ad">Tip 9 · Huzur</div><div class="akis-ses">“Siz karar verin.”</div></div><span class="akis-durum"><span class="etk hz">Hazırlanıyor</span></span></div><div class="akis-satir" style="--m:#22304A"><span class="akis-tarih"></span><span class="akis-ray"><i class="akis-nokta"></i></span><b class="akis-no">1</b><div><div class="akis-ad">Tip 1 · Doğruluk</div><div class="akis-ses">“Bunun doğru bir yolu var.”</div></div><span class="akis-durum"><span class="etk hz">Hazırlanıyor</span></span></div>
+<div class="akis"><div class="akis-ara" style="--m:#B4532F"><span></span><span class="akis-ray"></span><span>Duygu merkezi · 2 · 3 · 4</span></div><div class="akis-satir" style="--m:#B4532F"><span class="akis-tarih"></span><span class="akis-ray"><i class="akis-nokta"></i></span><b class="akis-no">2</b><div><div class="akis-ad">Tip 2 · İhtiyaç duyulmak</div><div class="akis-ses">“Sen söyle, ben hallederim.”</div></div><span class="akis-durum" data-tip="2"><span class="etk hz">Hazırlanıyor</span><a class="oynat" aria-disabled="true" tabindex="-1" title="Henüz yayında değil" aria-label="Tip 2 bölümü henüz yayında değil"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13l11-6.5z"/></svg></a></span></div><div class="akis-satir" style="--m:#B4532F"><span class="akis-tarih"></span><span class="akis-ray"><i class="akis-nokta"></i></span><b class="akis-no">3</b><div><div class="akis-ad">Tip 3 · Başarı</div><div class="akis-ses">“Önce şu işi bitireyim.”</div></div><span class="akis-durum" data-tip="3"><span class="etk hz">Hazırlanıyor</span><a class="oynat" aria-disabled="true" tabindex="-1" title="Henüz yayında değil" aria-label="Tip 3 bölümü henüz yayında değil"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13l11-6.5z"/></svg></a></span></div><div class="akis-satir" style="--m:#B4532F"><span class="akis-tarih"></span><span class="akis-ray"><i class="akis-nokta"></i></span><b class="akis-no">4</b><div><div class="akis-ad">Tip 4 · Özgünlük</div><div class="akis-ses">“Beni anlayan var mı?”</div></div><span class="akis-durum" data-tip="4"><span class="etk hz">Hazırlanıyor</span><a class="oynat" aria-disabled="true" tabindex="-1" title="Henüz yayında değil" aria-label="Tip 4 bölümü henüz yayında değil"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13l11-6.5z"/></svg></a></span></div><div class="akis-ara" style="--m:#307C78"><span></span><span class="akis-ray"></span><span>Zihin merkezi · 5 · 6 · 7</span></div><div class="akis-satir" style="--m:#307C78"><span class="akis-tarih"></span><span class="akis-ray"><i class="akis-nokta"></i></span><b class="akis-no">5</b><div><div class="akis-ad">Tip 5 · Bilgi</div><div class="akis-ses">“Önce bir anlayayım.”</div></div><span class="akis-durum" data-tip="5"><span class="etk hz">Hazırlanıyor</span><a class="oynat" aria-disabled="true" tabindex="-1" title="Henüz yayında değil" aria-label="Tip 5 bölümü henüz yayında değil"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13l11-6.5z"/></svg></a></span></div><div class="akis-satir" style="--m:#307C78"><span class="akis-tarih"></span><span class="akis-ray"><i class="akis-nokta"></i></span><b class="akis-no">6</b><div><div class="akis-ad">Tip 6 · Güven</div><div class="akis-ses">“Ya ters giderse?”</div></div><span class="akis-durum" data-tip="6"><span class="etk hz">Hazırlanıyor</span><a class="oynat" aria-disabled="true" tabindex="-1" title="Henüz yayında değil" aria-label="Tip 6 bölümü henüz yayında değil"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13l11-6.5z"/></svg></a></span></div><div class="akis-satir" style="--m:#307C78"><span class="akis-tarih"></span><span class="akis-ray"><i class="akis-nokta"></i></span><b class="akis-no">7</b><div><div class="akis-ad">Tip 7 · Macera</div><div class="akis-ses">“Başka ne yapabiliriz?”</div></div><span class="akis-durum" data-tip="7"><span class="etk hz">Hazırlanıyor</span><a class="oynat" aria-disabled="true" tabindex="-1" title="Henüz yayında değil" aria-label="Tip 7 bölümü henüz yayında değil"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13l11-6.5z"/></svg></a></span></div><div class="akis-ara" style="--m:#22304A"><span></span><span class="akis-ray"></span><span>Beden merkezi · 8 · 9 · 1</span></div><div class="akis-satir" style="--m:#22304A"><span class="akis-tarih"></span><span class="akis-ray"><i class="akis-nokta"></i></span><b class="akis-no">8</b><div><div class="akis-ad">Tip 8 · Güç</div><div class="akis-ses">“Lafı dolandırmayalım.”</div></div><span class="akis-durum" data-tip="8"><span class="etk hz">Hazırlanıyor</span><a class="oynat" aria-disabled="true" tabindex="-1" title="Henüz yayında değil" aria-label="Tip 8 bölümü henüz yayında değil"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13l11-6.5z"/></svg></a></span></div><div class="akis-satir" style="--m:#22304A"><span class="akis-tarih"></span><span class="akis-ray"><i class="akis-nokta"></i></span><b class="akis-no">9</b><div><div class="akis-ad">Tip 9 · Huzur</div><div class="akis-ses">“Siz karar verin.”</div></div><span class="akis-durum" data-tip="9"><span class="etk hz">Hazırlanıyor</span><a class="oynat" aria-disabled="true" tabindex="-1" title="Henüz yayında değil" aria-label="Tip 9 bölümü henüz yayında değil"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13l11-6.5z"/></svg></a></span></div><div class="akis-satir" style="--m:#22304A"><span class="akis-tarih"></span><span class="akis-ray"><i class="akis-nokta"></i></span><b class="akis-no">1</b><div><div class="akis-ad">Tip 1 · Doğruluk</div><div class="akis-ses">“Bunun doğru bir yolu var.”</div></div><span class="akis-durum" data-tip="1"><span class="etk hz">Hazırlanıyor</span><a class="oynat" aria-disabled="true" tabindex="-1" title="Henüz yayında değil" aria-label="Tip 1 bölümü henüz yayında değil"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13l11-6.5z"/></svg></a></span></div>
 <div class="akis-s2"><span></span><span class="akis-ray s2"><i class="akis-nokta"></i></span><div class="s2-kart"><b>SEZON 2</b><span>Önce tanışalım. Sonra… <em>Enneagram ve aşk.</em></span></div></div>
 </div>
 <p style="margin:22px 0 0; font-size:15px"><a href="enneagram.html#dokuz-tip" style="font-weight:700">Dokuz tip hakkında daha fazlası →</a></p>
@@ -222,7 +223,7 @@
 <section>
 <div class="w" style="text-align:center; max-width:820px">
 <h2 style="font-size:40px; line-height:1.15; margin-bottom:14px">Bölümü beklerken merkezinize bir bakın.</h2>
-<p style="font-size:17px; line-height:1.6; color:#4a5468; margin:0 0 26px">Yedi soruluk ücretsiz test, Enneagram yolculuğunuzun ilk durağı. Kayıt gerekmez, sonuç hemen ekranda.</p>
+<p style="font-size:17px; line-height:1.6; color:#4a5468; margin:0 0 26px">Sekiz soruluk ücretsiz test, Enneagram yolculuğunuzun ilk durağı. Kayıt gerekmez, sonuç hemen ekranda.</p>
 <a class="btn t" href="merkez-testi.html">Merkezimi bul →</a>
 <p style="margin:18px 0 0; font-size:15px"><a href="grup-egitimleri.html" style="font-weight:600">Enneagram Programı</a> &nbsp;·&nbsp; <a href="bireysel-kocluk.html" style="font-weight:600">Bireysel koçluk</a></p>
 </div>
@@ -236,6 +237,30 @@
 </footer>
 </div>
 <script src="assets/yeni/ortak.js?v=10"></script>
+<script>
+/* Yayın durumu: assets/bolumler.json. Bir GitHub Action YouTube kanalını saatte bir kontrol edip bu dosyayı günceller.
+   Biçim: {"giris":{"url":"https://www.youtube.com/watch?v=..."},"2":{"url":"..."}} */
+(function(){
+  fetch('assets/bolumler.json?t=' + Date.now(), {cache:'no-store'}).then(function(r){ return r.ok ? r.json() : {}; }).then(function(d){
+    Object.keys(d || {}).forEach(function(k){
+      var url = d[k] && d[k].url;
+      if (!/^https:\/\/(www\.)?(youtube\.com|youtu\.be)\//.test(url || '')) return;
+      if (k === 'giris') {
+        var r = document.getElementById('b1Rozet'); if (r) r.textContent = 'Yayında'; var et = document.getElementById('b1Etiket'); if (et) et.textContent = 'Yayında';
+        var ab = document.getElementById('b1Abone');
+        if (ab) { ab.innerHTML = '<b>Bölüm 1 yayında.</b><a class="btn or" target="_blank" rel="noopener">▶ YouTube\'da izleyin</a>'; ab.querySelector('a').href = url; }
+        return;
+      }
+      var s = document.querySelector('.akis-durum[data-tip="' + k + '"]'); if (!s) return;
+      s.parentNode.classList.add('yayinda');
+      var e = s.querySelector('.etk'); e.className = 'etk yy'; e.textContent = 'Yayında';
+      var a = s.querySelector('.oynat'); a.classList.add('acik'); a.href = url; a.target = '_blank'; a.rel = 'noopener';
+      a.removeAttribute('aria-disabled'); a.removeAttribute('tabindex'); a.title = "YouTube'da izleyin";
+      a.setAttribute('aria-label', 'Tip ' + k + " bölümünü YouTube'da izleyin (yeni sekmede açılır)");
+    });
+  }).catch(function(){});
+})();
+</script>
 
 </body>
 </html>

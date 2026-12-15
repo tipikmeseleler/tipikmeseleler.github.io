@@ -129,6 +129,8 @@
 @media (max-width:900px){.pr .b1{grid-template-columns:1fr;gap:28px}.pr .msutunlar{grid-template-columns:1fr}}
 @media (max-width:640px){.pr .b1-kapak{aspect-ratio:auto;padding:20px 18px;gap:18px}.pr .b1-ikili{gap:6%;margin:4px 0}.pr .b1-ikili figure{width:44%}.pr .b1-ikili img{border-width:4px}.pr .b1-ikili figcaption{font-size:12.5px}.pr .b1-alt{font-size:21px}.pr .b1-no{font-size:36px}.pr .b1-ust .uz{display:none}}
 .pr .akis{max-width:960px;margin-top:30px}
+.pr .b1-kapak2{position:relative;align-self:center}.pr .b1-kapak2 img{display:block;width:100%;height:auto;aspect-ratio:16/9;object-fit:cover;border-radius:20px;box-shadow:0 18px 40px rgba(34,48,74,.18)}
+.pr .b1-etiket{position:absolute;right:16px;top:16px;height:30px;padding:0 14px;display:flex;align-items:center;border-radius:15px;background:rgba(12,16,26,.72);color:#F7F0E6;font:700 13px Manrope,sans-serif}
 .pr .akis-ara,.pr .akis-satir,.pr .akis-s2{display:grid;grid-template-columns:140px 32px 72px 1fr 180px;align-items:center}
 .pr .akis-ara{min-height:52px;font-size:12px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:var(--m)}.pr .akis-ara>span:last-child{grid-column:3/6;padding-top:14px}
 .pr .akis-satir{min-height:78px;border-top:1px solid #DCCDB8}
@@ -139,7 +141,12 @@
 .pr .akis-no{font-family:Newsreader,Georgia,serif;font-weight:400;font-size:44px;line-height:1;color:var(--m);text-align:center}
 .pr .akis-ad{font-family:Newsreader,Georgia,serif;font-size:22px;line-height:1.2}
 .pr .akis-ses{font-size:15px;font-style:italic;color:#5B6273;margin-top:4px}
-.pr .akis-durum{justify-self:end}
+.pr .akis-durum{justify-self:end;display:flex;align-items:center;gap:10px}
+.pr .oynat{flex:none;width:40px;height:40px;border-radius:50%;display:inline-flex;align-items:center;justify-content:center;border:1.5px dashed #B9AA94;color:#B9AA94;opacity:.75;cursor:not-allowed;text-decoration:none;transition:transform .2s,box-shadow .2s}
+.pr .oynat svg{width:16px;height:16px;fill:currentColor;margin-left:2px}
+.pr .oynat.acik{border:0;background:var(--m);color:#F7F0E6;opacity:1;cursor:pointer;box-shadow:0 6px 16px rgba(34,48,74,.18)}
+.pr .oynat.acik:hover{transform:scale(1.08)}
+.pr .akis-satir.yayinda .akis-nokta{background:var(--m)}
 .pr .etk{display:inline-flex;align-items:center;gap:6px;height:28px;padding:0 12px;border-radius:14px;font-size:12px;font-weight:600;letter-spacing:.02em;box-sizing:border-box}
 .pr .etk.hz{border:1px dashed #A99A85;color:#5f6475}.pr .etk.ck{border:1.5px solid var(--m);color:var(--m)}.pr .etk.tr,.pr .etk.yy{background:var(--m);color:#F7F0E6}
 .pr .akis-s2{--m:#8A8F9C;min-height:96px;border-top:1px solid #DCCDB8}
