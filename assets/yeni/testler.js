@@ -143,6 +143,29 @@ window.KONU_TESTLERI = {
     "yorum": "Bu konuda sizi zorlayan şey, huzur bozulmasın diye bastırdığınız ve sonra kızgınlık olarak geri dönen öfke olabilir; sınırınız çiğnendiğinde bedeniniz bunu sizden önce biliyor olabilir.",
     "dene": "Bu hafta bir istek geldiğinde cevap vermeden önce bedeninizin nerede gerildiğini fark edin ve kendinize “Bu bana uyuyor mu?” diye sorun."
    }
+  },
+  "bonus": {
+   "DZ": {
+    "t": "Biri benden hiç yardım istemese en çok hangisi içime dokunurdu?",
+    "o": {
+     "D": "Artık ona gerekli olmadığımı, değerimin azaldığını hissetmek.",
+     "Z": "Gerektiğinde onun da bana destek olmayacağını düşünmek."
+    }
+   },
+   "DB": {
+    "t": "Bir isteği geri çevirmem gerektiğinde beni en çok zorlayan hangisi?",
+    "o": {
+     "D": "Aramızdaki sevgiyi, onun gözündeki değerli yerimi yitirmek.",
+     "B": "Ortamın huzurunu bozmak, biriyle karşı karşıya gelmek."
+    }
+   },
+   "ZB": {
+    "t": "Bir kez “hayır” desem sonrasında içimde ne kalır?",
+    "o": {
+     "Z": "Rahatlık ve tedirginlik: Bunun sonu nereye varacak acaba?",
+     "B": "Rahatlık ve huzursuzluk: Sınırımı çizdim, ortam bozuldu mu?"
+    }
+   }
   }
  },
  "yorgun": {
@@ -288,6 +311,29 @@ window.KONU_TESTLERI = {
    "B": {
     "yorum": "Bu konuda sizi zorlayan şey, yorgunluğu zayıflık gibi görüp bedeninizin sinyallerini bastırmanız olabilir; kontrolü bırakmak bağımsızlığınızı kaybetmek gibi gelebilir.",
     "dene": "Bu hafta bir işi bilinçli olarak başkasına devredin ve onun yapış biçimine karışmadan sonucu bekleyin."
+   }
+  },
+  "bonus": {
+   "DZ": {
+    "t": "Biri işimi benim yerime üstlense içimden ilk ne geçerdi?",
+    "o": {
+     "D": "“Emeğim görünmez mi olacak, yerim boşalır mı?”",
+     "Z": "“İşler aksarsa ne olur, bir şey gözden kaçar mı?”"
+    }
+   },
+   "DB": {
+    "t": "Yorgunluğumu belli etmiyorsam, asıl nedeni hangisine yakın?",
+    "o": {
+     "D": "Güçsüz ya da yetersiz görünüp değerimi yitirmemek için.",
+     "B": "Kimse işime karışmasın, kendi düzenim bozulmasın diye."
+    }
+   },
+   "ZB": {
+    "t": "Bir an durduğumda içimde ilk hangisi belirir?",
+    "o": {
+     "Z": "Bir tedirginlik: Ya bir şeyi kaçırıyorsam, ya önüm boş kalırsa?",
+     "B": "Bir huzursuzluk: Yarım iş içime sinmez; durursam bir daha kalkamam."
+    }
    }
   }
  },
@@ -435,6 +481,29 @@ window.KONU_TESTLERI = {
     "yorum": "Bu konuda sizi zorlayan şey, alanınıza ya da doğrularınıza karışıldığında yükselen öfke olabilir; ister dile getirin ister içinize atın, alttaki ihtiyaç saygı görmek olabilir.",
     "dene": "Bu hafta gerildiğinizi fark ettiğiniz anda on dakika ara verin, bedeniniz sakinleşince tek bir ricayla konuşmaya dönün."
    }
+  },
+  "bonus": {
+   "DZ": {
+    "t": "Kavganın ortasında en çok neyi duymaya ihtiyaç duyarım?",
+    "o": {
+     "D": "“Seni görüyorum; benim için değerlisin.”",
+     "Z": "“Merak etme; aramızda bir şey değişmedi.”"
+    }
+   },
+   "DB": {
+    "t": "Kavgada beni asıl yaralayan hangisi olur?",
+    "o": {
+     "D": "Küçümsenmek; ne hissettiğimin, ne yaptığımın görülmemesi.",
+     "B": "Sözümün, doğrumun hiçe sayılması; huzurumun bozulması."
+    }
+   },
+   "ZB": {
+    "t": "Kavga yeniden başlayacak gibi olduğunda içimde ilk ne olur?",
+    "o": {
+     "Z": "Bir tedirginlik: Bu sefer nereye varacak, ne kaybedeceğiz?",
+     "B": "Bir rahatsızlık: Yine aynı yerdeyiz, yine alanıma girildi."
+    }
+   }
   }
  },
  "gece": {
@@ -580,6 +649,29 @@ window.KONU_TESTLERI = {
    "B": {
     "yorum": "Bu konuda sizi uyanık tutan şey, gün içinde söyleyemediğiniz ya da bastırdığınız öfke olabilir; bedeniniz o gerginliği geceye taşıyor olabilir.",
     "dene": "Bu hafta yatmadan önce beş dakika bedeninizi baştan ayağa tarayın; en gergin yeri bulun ve oraya nefes verirken “Bugün neye kızdım?” diye sorun."
+   }
+  },
+  "bonus": {
+   "DZ": {
+    "t": "Gece aklıma takılan bir konuşmada beni asıl uyutmayan ne?",
+    "o": {
+     "D": "O an nasıl göründüğüm, karşımdakinin beni nasıl hatırlayacağı.",
+     "Z": "Bu konuşmanın yarın neye yol açacağı, işlerin nereye varacağı."
+    }
+   },
+   "DB": {
+    "t": "Gece içimdeki ağırlık daha çok hangisine benzer?",
+    "o": {
+     "D": "Bir burukluk: Görülmediğim, değerimin bilinmediği bir an.",
+     "B": "Bir rahatsızlık: Huzurumu ya da düzenimi bozan bir an."
+    }
+   },
+   "ZB": {
+    "t": "Gece yarının işleri aklıma geldiğinde içimden hangisi geçer?",
+    "o": {
+     "Z": "“Yarına hazır mıyım, bir şeyi atladım mı?”",
+     "B": "“Bu iş benim bildiğim gibi, doğru yapılmalı.”"
+    }
    }
   }
  },
@@ -727,6 +819,29 @@ window.KONU_TESTLERI = {
     "yorum": "Bu konuda sizi zorlayan şey, sınırlarınız ya da evin düzeni sorgulandığında içinizde yükselen gerginlik olabilir; onun bağımsızlık arayışı, sizin kendi alanınızı koruma ihtiyacınıza çarpıyor olabilir.",
     "dene": "Bu hafta bir kuralı tek başınıza koymak yerine çocuğunuza “Sen olsan nasıl yapardın?” diye sorun ve cevabını sözünü kesmeden dinleyin."
    }
+  },
+  "bonus": {
+   "DZ": {
+    "t": "Çocuğum arkadaşlarıyla daha çok vakit geçirdiğinde içimde ne uyanır?",
+    "o": {
+     "D": "Bir burukluk: Hayatındaki yerim küçülüyor mu?",
+     "Z": "Bir tedirginlik: Kimlerle, nerede; güvende mi?"
+    }
+   },
+   "DB": {
+    "t": "Çocuğum fikrime açıkça karşı çıktığında içimde önce ne olur?",
+    "o": {
+     "D": "Bir burukluk: Gözünde sözümün kıymeti azaldı mı?",
+     "B": "Bir rahatsızlık: Evin huzuru ve düzeni sarsılıyor mu?"
+    }
+   },
+   "ZB": {
+    "t": "Çocuğum bana sormadan bir karar verdiğinde içimden ilk ne geçer?",
+    "o": {
+     "Z": "“Her şeyi iyice düşündü mü, ya işler ters giderse?”",
+     "B": "“Evde bir düzen var; bu kararda benim de sözüm var.”"
+    }
+   }
   }
  },
  "toplanti": {
@@ -873,6 +988,29 @@ window.KONU_TESTLERI = {
     "yorum": "Bu konuda sizi zorlayan şey, toplantının gidişatına ya da alanınıza müdahale edilmesine karşı yükselen öfke olabilir; bunu sertçe söylemek de içinize atmak da aynı kaynaktan geliyor olabilir.",
     "dene": "Bu hafta bir toplantıda gerildiğiniz anı fark edin ve tepki vermeden önce bir nefes alıp “Burada benim için önemli olan ne?” diye sorun."
    }
+  },
+  "bonus": {
+   "DZ": {
+    "t": "Önemli bir toplantıdan önce aklım en çok nerededir?",
+    "o": {
+     "D": "Nasıl görüneceğimde, katkımın fark edilip edilmeyeceğinde.",
+     "Z": "Neler sorulabileceğinde, hangi risklerin konuşulacağında."
+    }
+   },
+   "DB": {
+    "t": "İşimle ilgili bir karar bana sorulmadan verildiğinde içimde ne olur?",
+    "o": {
+     "D": "Bir burukluk: Fikrim sorulmadı; burada değerim görülmüyor.",
+     "B": "Bir rahatsızlık: Alanıma girildi; bu karar benim olmalıydı."
+    }
+   },
+   "ZB": {
+    "t": "Belirsiz biten bir toplantıdan sonra içimden ilk ne geçer?",
+    "o": {
+     "Z": "“Kim ne yapacak, bir risk gözden kaçtı mı?”",
+     "B": "“Bu iş böyle yürümez; düzen kurulmalı.”"
+    }
+   }
   }
  },
  "odev": {
@@ -1018,6 +1156,29 @@ window.KONU_TESTLERI = {
    "B": {
     "yorum": "Bu konuda sizi zorlayan şey, iş uzadıkça yükselen sabırsızlık ve gerginlik olabilir; işi hemen düzeltme isteğiniz, çocuğunuzun kendi başına deneme alanını daraltıyor olabilir.",
     "dene": "Bu hafta ödev başında gerildiğinizi fark ettiğiniz anda kalemi ona bırakın, üç nefes alın ve “Sen nasıl denemek istersin?” diye sorun."
+   }
+  },
+  "bonus": {
+   "DZ": {
+    "t": "Öğretmenden olumsuz bir not geldiğinde içimde ilk ne olur?",
+    "o": {
+     "D": "Bir burukluk: Bu, ebeveynliğim hakkında ne söylüyor?",
+     "Z": "Bir tedirginlik: Neyi kaçırdık, nasıl önlem alırız?"
+    }
+   },
+   "DB": {
+    "t": "Çocuğum kendi yöntemiyle çalışmak istediğinde içimde ne olur?",
+    "o": {
+     "D": "Bir burukluk: Yardımım istenmiyor, bana ihtiyacı kalmadı mı?",
+     "B": "Bir rahatsızlık: İş benim bildiğim düzende yürümeyecek mi?"
+    }
+   },
+   "ZB": {
+    "t": "Ödev bitmeden çocuğum mola istediğinde içimden ilk ne geçer?",
+    "o": {
+     "Z": "“Ya bitiremezsek, yarına bir şey kalırsa?”",
+     "B": "“Önce iş bitsin; böyle bölünmesi bana uymaz.”"
+    }
    }
   }
  }
