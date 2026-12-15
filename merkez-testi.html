@@ -95,6 +95,12 @@ p{margin:0}
 .video .yakinda i{width:54px;height:54px;border-radius:50%;background:rgba(247,240,230,.92);display:flex;align-items:center;justify-content:center}
 .video .yakinda i:after{content:"";border-left:16px solid #22304A;border-top:10px solid transparent;border-bottom:10px solid transparent;margin-left:4px}
 .video .yakinda b{font-size:14px;letter-spacing:.04em}
+.video .yakinda{background:var(--kapak) center/cover !important}
+.video .yakinda b{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+.video .yakinda i{width:84px !important;height:84px !important;box-shadow:0 8px 24px rgba(0,0,0,.35)}
+.video .yakinda i:after{border-left-width:26px !important;border-top-width:16px !important;border-bottom-width:16px !important;margin-left:7px !important}
+@media (min-width:1024px) and (orientation:landscape){.video .yakinda i{width:96px !important;height:96px !important}}
+
 .video .soru{font-family:Newsreader,Georgia,serif;font-style:italic;font-size:16px;line-height:1.45;margin:0;color:#e9e3d8}
 .video .renk{height:4px;border-radius:4px;width:48px}
 [hidden]{display:none!important}
@@ -438,7 +444,7 @@ var VIDEO_AD = { D: 'duygu', Z: 'zihin', B: 'beden' };
 function videoGoster(k) {
   var m = VIDEO_METIN[k], v = $('videoOynat'), y = $('videoYakinda'), ekran = v.parentNode;
   var bicim = YATAY ? 'yatay' : 'dikey', ad = VIDEO_AD[k] + '-' + bicim;
-  var kapak = 'assets/yeni/img/kapak-' + ad + '.jpg';
+  var kapak = 'assets/yeni/img/kapak-' + ad + '.jpg?v=2';
   ekran.classList.toggle('dikey', !YATAY);
   $('videoRenk').style.background = C[k].color === '#22304A' ? '#F7F0E6' : C[k].color;
   $('videoBaslik').textContent = m.baslik;
