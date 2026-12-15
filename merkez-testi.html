@@ -31,6 +31,8 @@ h1{font-size:36px;line-height:1.08}
 h2{font-size:27px;line-height:1.18}
 p{margin:0}
 .soluk{font-size:12.5px;line-height:1.5;color:#6b7385}
+.bonus-kutu{background:#FFF4EC;border:1px solid #E8C3AE;border-radius:12px;padding:12px 14px;display:flex;flex-direction:column;gap:4px;font-size:14px;line-height:1.45;color:#4a5468}.bonus-kutu b{font-size:12px;letter-spacing:.12em;color:#B4532F}
+.kart-not{font-size:13.5px;line-height:1.45;opacity:.85;margin:0}.kart-not a{color:inherit;text-decoration:underline;text-underline-offset:3px}
 .metin{font-size:15.5px;line-height:1.55;color:#4a5468}
 .uc{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
 .uc div{border-radius:14px;padding:12px 10px;display:flex;flex-direction:column;gap:4px;color:#fff}
@@ -124,6 +126,7 @@ p{margin:0}
       <div class="satir"><span id="sayac">Soru 1 / 8</span><button id="geri">← Geri</button></div>
       <div class="cubuk"><i id="cubuk" style="width:0%"></i></div>
     </div>
+    <div id="bonusKutu" class="bonus-kutu" hidden><b>BONUS SORU</b><span id="bonusMetin"></span></div>
     <h2 id="soruMetni"></h2>
     <div class="secenekler" id="secenekler"></div>
     <p class="soluk" id="kararNot" hidden>Birden fazlası tanıdık geliyorsa, ilk içinizden geleni seçin.</p>
@@ -135,6 +138,7 @@ p{margin:0}
     <h1 id="sonucBaslik" style="font-size:31px;line-height:1.12"></h1>
     <p class="metin" id="ikiliMetin" hidden></p>
     <div class="puanlar" id="puanlar"></div>
+    <p class="soluk" id="puanAlt" style="margin-top:-8px"></p>
     <div id="konuSonuc" hidden style="background:#FFFDF9;border:1.5px solid #D9714E;border-radius:16px;padding:16px;display:flex;flex-direction:column;gap:8px"><small style="font-size:11px;font-weight:700;letter-spacing:.12em;color:#B4532F" id="konuSonucEtiket"></small><p style="font-size:15px;line-height:1.5" id="konuYorum"></p><p style="font-size:14px;line-height:1.5;color:#4a5468"><b style="color:#22304A">Bu hafta deneyin: </b><span id="konuDene"></span></p></div>
     <div id="kartlar" style="display:flex;flex-direction:column;gap:14px"></div>
     <a href="tipini-kesfet.html" class="kopru" id="kopru">
@@ -159,7 +163,7 @@ p{margin:0}
       <p>Tipik meseleler, kısa kesitlerle. Hangi mecradaysanız orada buluşalım.</p>
       <div class="dugmeler"><a href="https://www.instagram.com/tipikmeseleler/" target="_blank" rel="noopener">Instagram</a><a href="https://www.youtube.com/@TipikMeseleler" target="_blank" rel="noopener">YouTube</a><a href="https://www.tiktok.com/@tipikmeseleler" target="_blank" rel="noopener">TikTok</a><a href="https://x.com/tipikmeseleler" target="_blank" rel="noopener">X</a></div>
     </div>
-    <div class="not"><b style="color:#22304A">Bu bir ipucu, teşhis değil.</b> Her merkezin ortasındaki tip (3, 6, 9) o merkezin duygusundan biraz daha uzaktır. Örneğin bir 9 kendini öfkeli biri olarak görmeyebilir. Sonuç size tam oturmuyorsa sebebi bu olabilir.</div>
+    <div class="not"><b style="color:#22304A">Bu bir ipucu, teşhis değil.</b> Her merkezin ortasındaki tip (3, 6, 9) o merkezin duygusuyla en karmaşık ilişkiyi kurar. Örneğin bir 9 kendini öfkeli biri olarak görmeyebilir, bir 3 de yetersizlik duygusunu fark etmeyebilir. Sonuç size tam oturmuyorsa sebebi bu olabilir.</div>
     <div class="story">
       <img id="storyImg" src="" alt="Story kartı önizlemesi">
       <div>
@@ -202,7 +206,7 @@ var Q = [
   "o": [
    [
     "B",
-    "Bir kızgınlık: “Bu böyle olmamalıydı.” Söylesem de sussam da geçmez."
+    "Bir rahatsızlık ya da kızgınlık: “Bu böyle olmamalıydı.” Söylesem de sussam da geçmez."
    ],
    [
     "D",
@@ -314,7 +318,7 @@ var Q = [
    ],
    [
     "Z",
-    "Bir plan yapıp önümü az çok görebilmek, hazır olmak."
+    "Bir plan yapıp önümü görmek, seçeneklerimin açık olduğunu bilmek."
    ],
    [
     "D",
@@ -323,8 +327,8 @@ var Q = [
   ]
  }
 ];
-var KARAR = [{"t": "Son bir soru: Hangisi bana daha çok benziyor?", "o": {"D": "Önce hissederim; düşünmek ya da harekete geçmek sonra gelir.", "Z": "Önce düşünürüm; hissetmek ya da harekete geçmek sonra gelir.", "B": "Önce içgüdüm tepki verir; düşünmek ya da hissetmek sonra gelir."}}, {"t": "Hangisini kaybetmek beni daha çok zorlar?", "o": {"D": "Sevildiğimi ve değer gördüğümü hissetmeyi.", "Z": "Ne olacağını bilmenin verdiği güveni.", "B": "Kendi kararlarımı kendim verebilmeyi."}}];
-var IKILI = {"DZ": "{1} merkeziniz öne çıktı; {2} merkezi de hemen arkasında. Sizde görülme isteğiyle güvende olma ihtiyacı yan yana duruyor olabilir. Tipinize bakarken iki merkezin tiplerini de göz önünde bulundurun.", "DB": "{1} merkeziniz öne çıktı; {2} merkezi de hemen arkasında. Sizde değer görme isteğiyle kendi alanınızı koruma ihtiyacı yan yana duruyor olabilir. Tipinize bakarken iki merkezin tiplerini de göz önünde bulundurun.", "ZB": "{1} merkeziniz öne çıktı; {2} merkezi de hemen arkasında. Sizde güvende olma ihtiyacıyla kendi alanınızı koruma isteği yan yana duruyor olabilir. Tipinize bakarken iki merkezin tiplerini de göz önünde bulundurun."};
+var KARAR = [{"t": "Hangisi bana daha çok benziyor?", "o": {"D": "Önce hissederim; düşünmek ya da harekete geçmek sonra gelir.", "Z": "Önce düşünürüm; hissetmek ya da harekete geçmek sonra gelir.", "B": "Önce içgüdüm tepki verir; düşünmek ya da hissetmek sonra gelir."}}, {"t": "Hangisini kaybetmek beni daha çok zorlar?", "o": {"D": "Sevildiğimi ve değer gördüğümü hissetmeyi.", "Z": "Ne olacağını bilmenin verdiği güveni.", "B": "Kendi kararlarımı kendim verebilmeyi."}}];
+var BONUS = {"DZ": {"t": "Bir işte başarısız olduğumda beni en çok ne rahatsız eder?", "o": {"D": "Başarısız görünmek; bunun benim değerim hakkında ne söylediği.", "Z": "Bundan sonra ne olacağı, bir dahakine nasıl hazırlıklı olacağım."}}, "DB": {"t": "Biri bana ters bir söz söylediğinde içimde önce hangisi olur?", "o": {"D": "Bir burukluk: Onun gözünde nasıl göründüğüm, aramızın ne olacağı.", "B": "Bir rahatsızlık: Alanıma girilmiş, huzurum ya da düzenim bozulmuş."}}, "ZB": {"t": "Belirsiz, elimde olmayan bir durumda içimde ne olur?", "o": {"Z": "Bir tedirginlik: Ne olabileceğini kestirir, seçeneklerimi hazırlarım.", "B": "Bir huzursuzluk: Ya işi elime alırım ya da zorlanmadıkça akışına bırakırım."}}};
 var C = {
   D: { name: 'Duygu merkezi', short: 'Duygu', types: '2 · 3 · 4', color: '#B4532F', ink: '#ffffff', seek: 'İlgi', fight: 'Mahcubiyet, üzüntü', story: 'assets/yeni/img/story-duygu.png', file: 'tipik-meseleler-duygu-merkezi.png',
        desc: 'Bu merkezdekiler hayatı önce duygularıyla algılar; ilişkiler ve kimlik ön plandadır. Ortak soruları: "Değerli miyim, beni görüyorlar mı?"',
@@ -358,15 +362,31 @@ if (T) {
 var step = -1, answers = [], karar = null, topKey = 'D';
 function el(tag, cls, text) { var e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; return e; }
 
-function esitler() {
-  var s = puanla(), m = Math.max(s.D, s.Z, s.B);
-  return ['D', 'Z', 'B'].filter(function (k) { return s[k] === m; });
-}
 function puanla() {
   var s = { D: 0, Z: 0, B: 0 };
   answers.forEach(function (c, i) { if (Q[i]) s[c] += Q[i].w; });
   return s;
 }
+var SIRA = ['D', 'Z', 'B'];
+// Yakın merkez: en yüksek puandan en fazla 1 eksik olan merkez
+function durum() {
+  var s = puanla(), sira = SIRA.slice().sort(function (a, b) { return s[b] - s[a]; });
+  var yakin = sira.slice(1).filter(function (k) { return s[sira[0]] - s[k] <= 1; });
+  if (!yakin.length) return { tur: 'yok' };
+  if (yakin.length === 1) {
+    var cift = SIRA.filter(function (k) { return k === sira[0] || k === yakin[0]; });
+    return { tur: 'ikili', cift: cift, anahtar: cift.join('') };
+  }
+  return { tur: 'uclu', cift: SIRA.slice() };
+}
+function bonusSorusu(d) {
+  if (d.tur === 'ikili') {
+    var kb = T && T.bonus && T.bonus[d.anahtar];
+    return kb || BONUS[d.anahtar];
+  }
+  return KARAR[0];
+}
+function karistir(a) { a = a.slice(); for (var i = a.length - 1; i > 0; i--) { var j = Math.floor(Math.random() * (i + 1)); var x = a[i]; a[i] = a[j]; a[j] = x; } return a; }
 function secenekGoster(liste) {
   var box = $('secenekler'); box.innerHTML = '';
   liste.forEach(function (o) {
@@ -375,27 +395,35 @@ function secenekGoster(liste) {
     box.appendChild(b);
   });
 }
+var bonusSira = null;
 function render() {
-  var kararAdimi = step === Q.length && karar == null && esitler().length > 1;
+  var d = step === Q.length ? durum() : { tur: 'yok' };
+  var bonusAdimi = step === Q.length && karar == null && d.tur !== 'yok';
   $('giris').hidden = step >= 0;
-  $('soru').hidden = !((step >= 0 && step < Q.length) || kararAdimi);
-  $('sonuc').hidden = step < Q.length || kararAdimi;
-  $('kararNot').hidden = !kararAdimi;
+  $('soru').hidden = !((step >= 0 && step < Q.length) || bonusAdimi);
+  $('sonuc').hidden = step < Q.length || bonusAdimi;
+  $('kararNot').hidden = !bonusAdimi;
+  $('bonusKutu').hidden = !bonusAdimi;
   if (step >= 0 && step < Q.length) {
     var q = Q[step];
     $('sayac').textContent = (T ? 'Tipik Mesele ' + META[KONU][0] + ' · ' : '') + 'Soru ' + (step + 1) + ' / ' + Q.length;
     $('cubuk').style.width = Math.round(step / Q.length * 100) + '%';
     $('soruMetni').textContent = q.t;
     secenekGoster(q.o.map(function (o) {
-      return [o[0], o[1], function () { answers = answers.slice(0, step); answers.push(o[0]); karar = null; step++; render(); window.scrollTo(0, 0); }];
+      return [o[0], o[1], function () { answers = answers.slice(0, step); answers.push(o[0]); karar = null; bonusSira = null; step++; render(); window.scrollTo(0, 0); }];
     }));
-  } else if (kararAdimi) {
-    var kq = KARAR[0];
-    $('sayac').textContent = 'Son bir soru · puanlarınız eşit çıktı';
+  } else if (bonusAdimi) {
+    var bq = bonusSorusu(d);
+    $('sayac').textContent = 'Bonus soru · ' + (Q.length + 1) + '. soru';
     $('cubuk').style.width = '100%';
-    $('soruMetni').textContent = kq.t;
-    secenekGoster(esitler().map(function (k) {
-      return [k, kq.o[k], function () { karar = k; render(); window.scrollTo(0, 0); }];
+    $('bonusMetin').textContent = d.tur === 'uclu'
+      ? 'Üç merkeziniz de birbirine çok yakın çıktı. Aralarındaki farkı görmek için son bir soru:'
+      : 'İki merkeziniz birbirine çok yakın çıktı. Aralarındaki farkı görmek için son bir soru:';
+    $('kararNot').textContent = d.tur === 'uclu' ? 'Birden fazlası tanıdık geliyorsa, ilk içinizden geleni seçin.' : 'İkisi de tanıdık geliyorsa, ilk içinizden geleni seçin.';
+    $('soruMetni').textContent = bq.t;
+    if (!bonusSira) bonusSira = karistir(d.cift);
+    secenekGoster(bonusSira.map(function (k) {
+      return [k, bq.o[k], function () { karar = k; render(); window.scrollTo(0, 0); }];
     }));
   } else if (step >= Q.length) result();
 }
@@ -422,29 +450,29 @@ function videoGoster(k) {
   }).catch(function () {});
 }
 function result() {
-  var s = puanla(), toplam = Q.reduce(function (n, q) { return n + q.w; }, 0);
-  var sira = ['D', 'Z', 'B'].sort(function (a, b) { return s[b] - s[a]; });
-  var eq = esitler(), top, ikinci = null, kararli = false;
-  if (eq.length > 1 && karar) {
-    top = karar; kararli = true;
-    var kalan = eq.filter(function (k) { return k !== karar; });
-    ikinci = kalan.length === 1 ? kalan[0] : null;
-  } else {
-    top = sira[0];
-    if (s[sira[0]] - s[sira[1]] === 1 && s[sira[1]] > s[sira[2]]) ikinci = sira[1];
-  }
-  var confirmed = !kararli && answers[0] === top && answers[1] === top;
+  var d = durum(), s = puanla(), toplam = Q.reduce(function (n, q) { return n + q.w; }, 0);
+  var bonuslu = d.tur !== 'yok' && karar;
+  if (bonuslu) { s[karar] += 2; toplam += 2; }
+  var sira = SIRA.slice().sort(function (a, b) { return s[b] - s[a]; });
+  var top = sira[0];
+  var confirmed = !bonuslu && answers[0] === top && answers[1] === top;
   topKey = top;
-  $('sonucEtiket').textContent = kararli ? (eq.length === 3 ? 'ÜÇ MERKEZ DENGEDE · KARARI SİZ VERDİNİZ' : 'İKİ MERKEZ YAKIN · KARARI SİZ VERDİNİZ')
-    : ikinci ? 'BASKIN MERKEZİNİZ · İKİNCİ MERKEZ YAKIN'
+  $('sonucEtiket').textContent = bonuslu
+    ? (d.tur === 'uclu' ? 'ÜÇ MERKEZ DENGEDEYDİ · BONUS SORUYLA NETLEŞTİ' : 'İKİ MERKEZ YAKINDI · BONUS SORUYLA NETLEŞTİ')
     : confirmed ? 'NET İŞARET · MOTİVASYON VE MÜCADELE AYNI YÖNDE' : 'BASKIN MERKEZİNİZ';
   $('sonucBaslik').textContent = 'Baskın merkeziniz: ' + C[top].name.toLowerCase() + '.';
-  var ik = $('ikiliMetin');
-  if (ikinci) {
-    var anahtar = ['D', 'Z', 'B'].filter(function (k) { return k === top || k === ikinci; }).join('');
-    ik.textContent = (IKILI[anahtar] || '').replace('{1}', C[top].short).replace('{2}', C[ikinci].short.toLowerCase());
-    ik.hidden = !ik.textContent;
-  } else ik.hidden = true;
+  // Kartın içindeki tek satır: yalnızca bonus sorulduysa, yakın merkez
+  var yakinNot = null;
+  if (bonuslu) {
+    var digerleri = d.cift.filter(function (k) { return k !== top; });
+    if (digerleri.length === 1) yakinNot = C[digerleri[0]].short + ' merkeziniz de yakın çıktı.';
+    else yakinNot = C[digerleri[0]].short + ' ve ' + C[digerleri[1]].short.toLowerCase() + ' merkezleriniz de yakın çıktı.';
+  }
+  $('ikiliMetin').hidden = true;
+  var alt = $('puanAlt');
+  alt.textContent = bonuslu
+    ? (d.tur === 'uclu' ? 'Sonuç, üç merkez arasındaki bonus soruyla netleşti. ' : 'Sonuç, ' + C[d.cift[0]].short.toLowerCase() + ' ile ' + C[d.cift[1]].short.toLowerCase() + ' merkezi arasındaki bonus soruyla netleşti. ') + 'Herkeste üç merkez de vardır; bu test hangisinin önde olduğuna bakar.'
+    : 'Herkeste üç merkez de vardır; bu test hangisinin önde olduğuna bakar.';
   $('kopruMerkez').textContent = C[top].short;
   $('kopruTipler').textContent = C[top].types.split(' · ').join(', ').replace(/, (\d)$/, ' ve $1');
   var p = $('puanlar'); p.innerHTML = '';
@@ -460,6 +488,11 @@ function result() {
     var ik = el('div', 'ikili');
     [['ARAYIŞ', c.seek], ['MÜCADELE', c.fight]].forEach(function (x) { var b = el('div'); b.appendChild(el('small', '', x[0])); b.appendChild(el('b', '', x[1])); ik.appendChild(b); });
     d.appendChild(ik); d.appendChild(el('p', '', c.desc));
+    var not = el('p', 'kart-not');
+    var a2 = el('a', '', yakinNot ? ' Merak ederseniz okuyun →' : 'Sonuç size tam uymadı mı? Diğer iki merkeze de göz atın →');
+    a2.href = 'enneagram.html#uc-merkez';
+    if (yakinNot) not.appendChild(document.createTextNode(yakinNot));
+    not.appendChild(a2); d.appendChild(not);
     var ul = el('ul');
     c.lines.forEach(function (l) { var li = el('li'); li.appendChild(el('b', '', l[0] + ' ')); li.appendChild(document.createTextNode(l[1])); ul.appendChild(li); });
     d.appendChild(ul);
@@ -477,9 +510,9 @@ function result() {
   $('bolumIpucu').textContent = C[top].ep;
 }
 
-$('basla').onclick = function () { step = 0; answers = []; karar = null; render(); };
-$('geri').onclick = function () { if (step === Q.length) { karar = null; } step = Math.max(-1, step - 1); render(); };
-$('yeniden').onclick = function () { step = -1; answers = []; karar = null; render(); window.scrollTo(0, 0); };
+$('basla').onclick = function () { step = 0; answers = []; karar = null; bonusSira = null; render(); };
+$('geri').onclick = function () { if (step === Q.length) { karar = null; bonusSira = null; } step = Math.max(-1, step - 1); render(); };
+$('yeniden').onclick = function () { step = -1; answers = []; karar = null; bonusSira = null; render(); window.scrollTo(0, 0); };
 $('paylas').onclick = function () {
   var c = C[topKey];
   fetch(c.story).then(function (r) { return r.blob(); }).then(function (blob) {
