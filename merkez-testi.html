@@ -5,10 +5,10 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Hangi merkezden bakıyorsunuz? · Ücretsiz Enneagram merkez testi · Tipik Meseleler</title>
 
-<meta name="description" content="7 soruda Enneagram merkezinizi bulun: duygu, zihin ya da beden. Ücretsiz, kayıt ve e-posta gerektirmez.">
+<meta name="description" content="8 soruda Enneagram merkezinizi bulun: duygu, zihin ya da beden. Ücretsiz, kayıt ve e-posta gerektirmez.">
 <link rel="canonical" href="https://tipikmeseleler.com/merkez-testi.html">
 <meta property="og:title" content="Hangi merkezden bakıyorsunuz? · Ücretsiz Enneagram merkez testi · Tipik Meseleler">
-<meta property="og:description" content="7 soruda Enneagram merkezinizi bulun: duygu, zihin ya da beden. Ücretsiz, kayıt ve e-posta gerektirmez.">
+<meta property="og:description" content="8 soruda Enneagram merkezinizi bulun: duygu, zihin ya da beden. Ücretsiz, kayıt ve e-posta gerektirmez.">
 <meta property="og:image" content="https://tipikmeseleler.com/assets/img/og/og-merkez-testi.jpg">
 <meta property="og:url" content="https://tipikmeseleler.com/merkez-testi.html">
 <meta property="og:type" content="website">
@@ -104,7 +104,7 @@ p{margin:0}
   </div>
 
   <div id="giris" style="display:flex;flex-direction:column;gap:20px">
-    <div class="etiket" id="girisEtiket">ÜCRETSİZ · 7 SORU · 2 DAKİKA · KAYIT YOK</div>
+    <div class="etiket" id="girisEtiket">ÜCRETSİZ · 8 SORU · 2 DAKİKA · KAYIT YOK</div>
     <div id="konuKutu" hidden style="display:flex;gap:12px;align-items:center;background:#FFFDF9;border:1px solid #DCCDB8;border-radius:14px;padding:10px"><img id="konuFoto" src="" alt="" style="width:64px;height:64px;object-fit:cover;border-radius:10px;flex:none"><div style="display:flex;flex-direction:column;gap:2px"><small style="font-size:11px;font-weight:700;letter-spacing:.12em;color:#B4532F" id="konuNo"></small><b style="font-family:Newsreader,Georgia,serif;font-weight:500;font-size:18px;line-height:1.25" id="konuAd"></b></div></div>
     <h1 id="girisBaslik">Hangi merkezden bakıyorsunuz?</h1>
     <p class="metin" id="girisMetin">Enneagram'daki dokuz tip üç merkezde toplanır. Bu test tipinizi değil, merkezinizi gösterir: keşfin ilk durağı.</p>
@@ -121,17 +121,19 @@ p{margin:0}
 
   <div id="soru" hidden style="display:flex;flex-direction:column;gap:18px">
     <div class="ilerleme">
-      <div class="satir"><span id="sayac">Soru 1 / 7</span><button id="geri">← Geri</button></div>
+      <div class="satir"><span id="sayac">Soru 1 / 8</span><button id="geri">← Geri</button></div>
       <div class="cubuk"><i id="cubuk" style="width:0%"></i></div>
     </div>
     <h2 id="soruMetni"></h2>
     <div class="secenekler" id="secenekler"></div>
+    <p class="soluk" id="kararNot" hidden>Birden fazlası tanıdık geliyorsa, ilk içinizden geleni seçin.</p>
     <p class="soluk">Size en yakın olanı seçin. Doğru ya da yanlış cevap yok.</p>
   </div>
 
   <div id="sonuc" hidden style="display:flex;flex-direction:column;gap:18px">
     <div class="etiket" id="sonucEtiket"></div>
     <h1 id="sonucBaslik" style="font-size:31px;line-height:1.12"></h1>
+    <p class="metin" id="ikiliMetin" hidden></p>
     <div class="puanlar" id="puanlar"></div>
     <div id="konuSonuc" hidden style="background:#FFFDF9;border:1.5px solid #D9714E;border-radius:16px;padding:16px;display:flex;flex-direction:column;gap:8px"><small style="font-size:11px;font-weight:700;letter-spacing:.12em;color:#B4532F" id="konuSonucEtiket"></small><p style="font-size:15px;line-height:1.5" id="konuYorum"></p><p style="font-size:14px;line-height:1.5;color:#4a5468"><b style="color:#22304A">Bu hafta deneyin: </b><span id="konuDene"></span></p></div>
     <div id="kartlar" style="display:flex;flex-direction:column;gap:14px"></div>
@@ -176,48 +178,166 @@ p{margin:0}
 <script src="assets/yeni/testler.js?v=3"></script>
 <script>
 var Q = [
-  { t: 'Hayatta sizi en çok ne harekete geçirir?', w: 2, o: [
-    ['Z', 'Güvende ve hazırlıklı olduğumu bilmek'],
-    ['D', 'Görülmek, takdir edilmek, değer verildiğini hissetmek'],
-    ['B', 'Kendi kararlarımı verebilmek, kimsenin bana bir şey dayatmaması'] ] },
-  { t: 'Zor bir günün sonunda en çok neyle boğuşursunuz?', w: 2, o: [
-    ['B', 'Öfke ya da gerginlik; ister dışa vurayım ister içime atayım'],
-    ['D', 'Bir kırgınlık ya da mahcubiyet hissi: "Yetersiz mi kaldım, beni yanlış mı anladılar?"'],
-    ['Z', 'Kafamda dönen endişe: "Ya şöyle olursa?"'] ] },
-  { t: 'Bir arkadaşınız derdini anlattığında ilk cümleniz hangisine benzer?', w: 1, o: [
-    ['D', '"Çok üzüldüm, sen nasılsın?"'],
-    ['B', '"Tamam, ne yapıyoruz? Halledelim."'],
-    ['Z', '"Dur, bir düşünelim. Seçeneklerin neler?"'] ] },
-  { t: 'Beklenmedik bir şey olduğunda ilk ne olur?', w: 1, o: [
-    ['Z', 'Durumu anlamaya, olasılıkları tartmaya başlarım'],
-    ['B', 'İçgüdüm devreye girer; ya hemen harekete geçerim ya da olduğum yerde kalırım'],
-    ['D', 'Ne hissettiğimi ve başkalarının bana nasıl baktığını fark ederim'] ] },
-  { t: 'Hangi soru içinizde daha sık döner?', w: 1, o: [
-    ['B', '"Kontrol bende mi, sınırlarıma saygı duyuluyor mu?"'],
-    ['Z', '"Güvende miyim, bundan sonra ne olacak?"'],
-    ['D', '"Değerli miyim, beni gerçekten görüyorlar mı?"'] ] },
-  { t: 'Zihniniz en çok nerede dolaşır?', w: 1, o: [
-    ['D', 'Geçmişte: yaşananlarda ve bıraktığım izlenimde'],
-    ['Z', 'Gelecekte: planlarda, ihtimallerde'],
-    ['B', 'Şu anda: burada ne olması gerektiğinde'] ] },
-  { t: 'Hangi üç kelime sizi daha iyi anlatır?', w: 1, o: [
-    ['Z', 'Meraklı, tedbirli, hevesli'],
-    ['B', 'Güçlü, huzurlu, ilkeli'],
-    ['D', 'Sevgi dolu, başarılı, özgün'] ] }
+ {
+  "t": "Kendimi en iyi hissettiğim anlar hangisine daha çok benzer?",
+  "w": 2,
+  "o": [
+   [
+    "D",
+    "Görüldüğümü, emeğime değer verildiğini hissettiğim anlar."
+   ],
+   [
+    "Z",
+    "Ne olacağını kestirebildiğim, kendimi hazır hissettiğim anlar."
+   ],
+   [
+    "B",
+    "Kendi bildiğim gibi, kendi ritmimle ilerleyebildiğim anlar."
+   ]
+  ]
+ },
+ {
+  "t": "Zor bir günün sonunda içimde en çok hangisi kalır?",
+  "w": 2,
+  "o": [
+   [
+    "B",
+    "Bir kızgınlık: “Bu böyle olmamalıydı.” Söylesem de sussam da geçmez."
+   ],
+   [
+    "D",
+    "Bir kırgınlık ya da mahcubiyet: “Yetersiz mi kaldım, yanlış mı anlaşıldım?”"
+   ],
+   [
+    "Z",
+    "Bir endişe: “Ya şöyle olursa? Bundan sonra ne olacak, nasıl toparlarım?”"
+   ]
+  ]
+ },
+ {
+  "t": "Hangi soru içimde daha sık döner?",
+  "w": 1,
+  "o": [
+   [
+    "Z",
+    "“Güvende miyim, gözden kaçırdığım bir şey var mı?”"
+   ],
+   [
+    "B",
+    "“Alanıma saygı duyuluyor mu, işler olması gerektiği gibi mi?”"
+   ],
+   [
+    "D",
+    "“Beni gerçekten görüyorlar mı, değerim biliniyor mu?”"
+   ]
+  ]
+ },
+ {
+  "t": "En çok hangisi canımı sıkar?",
+  "w": 1,
+  "o": [
+   [
+    "D",
+    "Görmezden gelinmek, emeğimin fark edilmemesi."
+   ],
+   [
+    "Z",
+    "Belirsizlik, ne olacağını bilmeden beklemek."
+   ],
+   [
+    "B",
+    "Sorulmadan karar verilmesi, alanıma karışılması."
+   ]
+  ]
+ },
+ {
+  "t": "Beklenmedik bir şey olduğunda önce ne olur?",
+  "w": 1,
+  "o": [
+   [
+    "B",
+    "İçgüdüm devreye girer: Ya hemen atılırım ya da yerimden kıpırdamam."
+   ],
+   [
+    "D",
+    "İçimde bir his yükselir: Aklım insanlara ve ilişkilerime gider."
+   ],
+   [
+    "Z",
+    "Kafamda tartmaya başlarım: Ne oluyor, bundan sonra ne olabilir?"
+   ]
+  ]
+ },
+ {
+  "t": "Biri beni eleştirdiğinde içimde ilk ne olur?",
+  "w": 1,
+  "o": [
+   [
+    "Z",
+    "Aklım çalışmaya başlar: Haklı mı, bu neye yol açabilir?"
+   ],
+   [
+    "D",
+    "İçim burkulur: Onun gözündeki yerimi kaybettim mi?"
+   ],
+   [
+    "B",
+    "İçim gerilir: Sınırım aşılmış gibi gelir, sesimi çıkarmasam da."
+   ]
+  ]
+ },
+ {
+  "t": "Önemli bir karar verirken en çok neye güvenirim?",
+  "w": 1,
+  "o": [
+   [
+    "D",
+    "Bana ve sevdiklerime nasıl hissettireceğine, beni nasıl biri yapacağına."
+   ],
+   [
+    "B",
+    "İçimden gelen o net “evet” ya da “hayır” sezgisine, kendi iç pusulama."
+   ],
+   [
+    "Z",
+    "Bilgi toplamaya, güvendiklerime danışmaya, seçenekleri tek tek tartmaya."
+   ]
+  ]
+ },
+ {
+  "t": "Stresli bir dönemde beni en çok ne rahatlatır?",
+  "w": 1,
+  "o": [
+   [
+    "B",
+    "Kimse karışmadan, kendi bildiğim gibi yoluma devam etmek."
+   ],
+   [
+    "Z",
+    "Bir plan yapıp önümü az çok görebilmek, hazır olmak."
+   ],
+   [
+    "D",
+    "Birinin yanımda olması, beni anladığını hissettirmesi."
+   ]
+  ]
+ }
 ];
+var KARAR = [{"t": "Son bir soru: Hangisi bana daha çok benziyor?", "o": {"D": "Önce hissederim; düşünmek ya da harekete geçmek sonra gelir.", "Z": "Önce düşünürüm; hissetmek ya da harekete geçmek sonra gelir.", "B": "Önce içgüdüm tepki verir; düşünmek ya da hissetmek sonra gelir."}}, {"t": "Hangisini kaybetmek beni daha çok zorlar?", "o": {"D": "Sevildiğimi ve değer gördüğümü hissetmeyi.", "Z": "Ne olacağını bilmenin verdiği güveni.", "B": "Kendi kararlarımı kendim verebilmeyi."}}];
+var IKILI = {"DZ": "{1} merkeziniz öne çıktı; {2} merkezi de hemen arkasında. Sizde görülme isteğiyle güvende olma ihtiyacı yan yana duruyor olabilir. Tipinize bakarken iki merkezin tiplerini de göz önünde bulundurun.", "DB": "{1} merkeziniz öne çıktı; {2} merkezi de hemen arkasında. Sizde değer görme isteğiyle kendi alanınızı koruma ihtiyacı yan yana duruyor olabilir. Tipinize bakarken iki merkezin tiplerini de göz önünde bulundurun.", "ZB": "{1} merkeziniz öne çıktı; {2} merkezi de hemen arkasında. Sizde güvende olma ihtiyacıyla kendi alanınızı koruma isteği yan yana duruyor olabilir. Tipinize bakarken iki merkezin tiplerini de göz önünde bulundurun."};
 var C = {
   D: { name: 'Duygu merkezi', short: 'Duygu', types: '2 · 3 · 4', color: '#B4532F', ink: '#ffffff', seek: 'İlgi', fight: 'Mahcubiyet, üzüntü', story: 'assets/yeni/img/story-duygu.png', file: 'tipik-meseleler-duygu-merkezi.png',
        desc: 'Bu merkezdekiler hayatı önce duygularıyla algılar; ilişkiler ve kimlik ön plandadır. Ortak soruları: "Değerli miyim, beni görüyorlar mı?"',
        lines: [['Tip 2', 'ilgiyi ihtiyaç duyulmakta arar.'], ['Tip 3', 'ilgiyi başarıda arar.'], ['Tip 4', 'ilgiyi özgün olmakta ve anlaşılmakta arar.']],
-       tryIt: 'Gün içinde onay almak için yaptığınız bir şeyi fark edip not edin.', ep: 'Enneagram\'a Giriş · duygu merkezi 21:00\'den başlar' },
+       tryIt: 'Gün içinde onay almak için yaptığınız bir şeyi fark edip not edin.', ep: 'Enneagram\'a Giriş · duygu merkezi 21:35\'ten başlar' },
   Z: { name: 'Zihin merkezi', short: 'Zihin', types: '5 · 6 · 7', color: '#307C78', ink: '#ffffff', seek: 'Güven', fight: 'Kaygı, endişe', story: 'assets/yeni/img/story-zihin.png', file: 'tipik-meseleler-zihin-merkezi.png',
        desc: 'Bu merkezdekiler dünyaya önce zihinleriyle bakar: anlamak, öngörmek, hazırlıklı olmak. Ortak soruları: "Güvende miyim?"',
        lines: [['Tip 5', 'güveni bilgi toplayarak arar.'], ['Tip 6', 'güveni danışarak ve hazırlanarak arar.'], ['Tip 7', 'güveni seçenek üreterek arar.']],
-       tryIt: 'Endişe geldiğinde "Şu an elimde gerçekten olan bilgi ne?" diye yazın.', ep: 'Enneagram\'a Giriş · zihin merkezi 24:00\'ten başlar' },
+       tryIt: 'Endişe geldiğinde "Şu an elimde gerçekten olan bilgi ne?" diye yazın.', ep: 'Enneagram\'a Giriş · zihin merkezi 24:45\'ten başlar' },
   B: { name: 'Beden merkezi', short: 'Beden', types: '8 · 9 · 1', color: '#22304A', ink: '#F7F0E6', seek: 'Bağımsızlık', fight: 'Öfke', story: 'assets/yeni/img/story-beden.png', file: 'tipik-meseleler-beden-merkezi.png',
-       desc: 'Bu merkezdekiler yaparak, deneyimleyerek, işi oldurarak var olur. Ortak soruları: "Kontrol bende mi?"',
+       desc: 'Bu merkezdekiler yaparak, deneyimleyerek, işi oldurarak var olur. Ortak soruları: "Kendi alanım korunuyor mu?"',
        lines: [['Tip 8', 'öfkesini doğrudan söyler.'], ['Tip 9', 'huzur bozulmasın diye öfkesini içine atar.'], ['Tip 1', 'öfkesini kontrol etmeye çalışır.']],
-       tryIt: 'Öfke yükseldiğinde bedeninizde nerede hissettiğine bakın ve üç nefes alın.', ep: 'Enneagram\'a Giriş · beden merkezi 26:30\'dan başlar' }
+       tryIt: 'Bir şey size dayatıldığında, tepki vermeden önce kendinize sorun: "Burada benim için asıl önemli olan ne?"', ep: 'Enneagram\'a Giriş · beden merkezi 26:45\'ten başlar' }
 };
 var $ = function (id) { return document.getElementById(id); };
 var KONU = (new URLSearchParams(location.search)).get('konu');
@@ -235,26 +355,49 @@ if (T) {
   $('girisMetin').textContent = T.giris;
   document.title = T.baslik + ' · Tipik Meseleler';
 }
-var step = -1, answers = [], topKey = 'D';
+var step = -1, answers = [], karar = null, topKey = 'D';
 function el(tag, cls, text) { var e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; return e; }
 
+function esitler() {
+  var s = puanla(), m = Math.max(s.D, s.Z, s.B);
+  return ['D', 'Z', 'B'].filter(function (k) { return s[k] === m; });
+}
+function puanla() {
+  var s = { D: 0, Z: 0, B: 0 };
+  answers.forEach(function (c, i) { if (Q[i]) s[c] += Q[i].w; });
+  return s;
+}
+function secenekGoster(liste) {
+  var box = $('secenekler'); box.innerHTML = '';
+  liste.forEach(function (o) {
+    var b = el('button', 'secenek', o[1]);
+    b.onclick = o[2];
+    box.appendChild(b);
+  });
+}
 function render() {
+  var kararAdimi = step === Q.length && karar == null && esitler().length > 1;
   $('giris').hidden = step >= 0;
-  $('soru').hidden = !(step >= 0 && step < Q.length);
-  $('sonuc').hidden = step < Q.length;
+  $('soru').hidden = !((step >= 0 && step < Q.length) || kararAdimi);
+  $('sonuc').hidden = step < Q.length || kararAdimi;
+  $('kararNot').hidden = !kararAdimi;
   if (step >= 0 && step < Q.length) {
     var q = Q[step];
     $('sayac').textContent = (T ? 'Tipik Mesele ' + META[KONU][0] + ' · ' : '') + 'Soru ' + (step + 1) + ' / ' + Q.length;
     $('cubuk').style.width = Math.round(step / Q.length * 100) + '%';
     $('soruMetni').textContent = q.t;
-    var box = $('secenekler'); box.innerHTML = '';
-    q.o.forEach(function (o) {
-      var b = el('button', 'secenek', o[1]);
-      b.onclick = function () { answers = answers.slice(0, step); answers.push(o[0]); step++; render(); window.scrollTo(0, 0); };
-      box.appendChild(b);
-    });
-  }
-  if (step >= Q.length) result();
+    secenekGoster(q.o.map(function (o) {
+      return [o[0], o[1], function () { answers = answers.slice(0, step); answers.push(o[0]); karar = null; step++; render(); window.scrollTo(0, 0); }];
+    }));
+  } else if (kararAdimi) {
+    var kq = KARAR[0];
+    $('sayac').textContent = 'Son bir soru · puanlarınız eşit çıktı';
+    $('cubuk').style.width = '100%';
+    $('soruMetni').textContent = kq.t;
+    secenekGoster(esitler().map(function (k) {
+      return [k, kq.o[k], function () { karar = k; render(); window.scrollTo(0, 0); }];
+    }));
+  } else if (step >= Q.length) result();
 }
 
 
@@ -279,28 +422,39 @@ function videoGoster(k) {
   }).catch(function () {});
 }
 function result() {
-  var s = { D: 0, Z: 0, B: 0 };
-  answers.forEach(function (c, i) { s[c] += Q[i].w; });
-  // Eşitlikte önce motivasyon (1. soru), sonra mücadele (2. soru) belirleyici olur
-  var rank = function (k) { return s[k] * 100 + (answers[0] === k ? 10 : 0) + (answers[1] === k ? 1 : 0); };
-  var top = ['D', 'Z', 'B'].sort(function (a, b) { return rank(b) - rank(a); })[0];
-  var confirmed = answers[0] === top && answers[1] === top;
-  var shown = [top];
+  var s = puanla(), toplam = Q.reduce(function (n, q) { return n + q.w; }, 0);
+  var sira = ['D', 'Z', 'B'].sort(function (a, b) { return s[b] - s[a]; });
+  var eq = esitler(), top, ikinci = null, kararli = false;
+  if (eq.length > 1 && karar) {
+    top = karar; kararli = true;
+    var kalan = eq.filter(function (k) { return k !== karar; });
+    ikinci = kalan.length === 1 ? kalan[0] : null;
+  } else {
+    top = sira[0];
+    if (s[sira[0]] - s[sira[1]] === 1 && s[sira[1]] > s[sira[2]]) ikinci = sira[1];
+  }
+  var confirmed = !kararli && answers[0] === top && answers[1] === top;
   topKey = top;
-  $('sonucEtiket').textContent = confirmed ? 'NET İŞARET · MOTİVASYON VE MÜCADELE AYNI YÖNDE' : (shown.length > 1 ? 'İKİ MERKEZ ARASINDA' : 'BASKIN MERKEZİNİZ');
-  $('sonucBaslik').textContent = shown.length > 1
-    ? C[shown[0]].short + ' ve ' + C[shown[1]].short.toLowerCase() + ' merkezi arasında gidip geliyor olabilirsiniz.'
-    : 'Baskın merkeziniz: ' + C[top].name.toLowerCase() + '.';
+  $('sonucEtiket').textContent = kararli ? (eq.length === 3 ? 'ÜÇ MERKEZ DENGEDE · KARARI SİZ VERDİNİZ' : 'İKİ MERKEZ YAKIN · KARARI SİZ VERDİNİZ')
+    : ikinci ? 'BASKIN MERKEZİNİZ · İKİNCİ MERKEZ YAKIN'
+    : confirmed ? 'NET İŞARET · MOTİVASYON VE MÜCADELE AYNI YÖNDE' : 'BASKIN MERKEZİNİZ';
+  $('sonucBaslik').textContent = 'Baskın merkeziniz: ' + C[top].name.toLowerCase() + '.';
+  var ik = $('ikiliMetin');
+  if (ikinci) {
+    var anahtar = ['D', 'Z', 'B'].filter(function (k) { return k === top || k === ikinci; }).join('');
+    ik.textContent = (IKILI[anahtar] || '').replace('{1}', C[top].short).replace('{2}', C[ikinci].short.toLowerCase());
+    ik.hidden = !ik.textContent;
+  } else ik.hidden = true;
   $('kopruMerkez').textContent = C[top].short;
   $('kopruTipler').textContent = C[top].types.split(' · ').join(', ').replace(/, (\d)$/, ' ve $1');
   var p = $('puanlar'); p.innerHTML = '';
   ['D', 'Z', 'B'].forEach(function (k) {
     var r = el('div', 'puan'); r.appendChild(el('span', '', C[k].short));
-    var y = el('div', 'yol'), i = el('i'); i.style.width = Math.round(s[k] / 9 * 100) + '%'; i.style.background = C[k].color; y.appendChild(i);
-    r.appendChild(y); r.appendChild(el('span', '', s[k] + '/9')); p.appendChild(r);
+    var y = el('div', 'yol'), i = el('i'); i.style.width = Math.round(s[k] / toplam * 100) + '%'; i.style.background = C[k].color; y.appendChild(i);
+    r.appendChild(y); r.appendChild(el('span', '', s[k] + '/' + toplam)); p.appendChild(r);
   });
   var kartlar = $('kartlar'); kartlar.innerHTML = '';
-  shown.forEach(function (k) {
+  [topKey].forEach(function (k) {
     var c = C[k], d = el('div', 'kart'); d.style.background = c.color; d.style.color = c.ink;
     var bas = el('div', 'bas'); bas.appendChild(el('span', 'ad', c.name)); bas.appendChild(el('span', 'tip', c.types)); d.appendChild(bas);
     var ik = el('div', 'ikili');
@@ -323,9 +477,9 @@ function result() {
   $('bolumIpucu').textContent = C[top].ep;
 }
 
-$('basla').onclick = function () { step = 0; answers = []; render(); };
-$('geri').onclick = function () { step = Math.max(-1, step - 1); render(); };
-$('yeniden').onclick = function () { step = -1; answers = []; render(); window.scrollTo(0, 0); };
+$('basla').onclick = function () { step = 0; answers = []; karar = null; render(); };
+$('geri').onclick = function () { if (step === Q.length) { karar = null; } step = Math.max(-1, step - 1); render(); };
+$('yeniden').onclick = function () { step = -1; answers = []; karar = null; render(); window.scrollTo(0, 0); };
 $('paylas').onclick = function () {
   var c = C[topKey];
   fetch(c.story).then(function (r) { return r.blob(); }).then(function (blob) {
