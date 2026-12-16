@@ -84,11 +84,33 @@
   .pr .hero-g>img{width:100%!important;height:auto!important;aspect-ratio:4/3}
 }
 </style>
+<style>
+.pg-hero{position:relative;overflow:hidden;min-height:min(100svh,900px);display:flex;flex-direction:column}
+.pg-hero>header,.pg-hero>.hero-g{position:relative;z-index:2}
+.pg-hero>.hero-g{flex:1;justify-content:flex-start!important;width:100%;box-sizing:border-box}
+.pg-hero>header{width:100%;box-sizing:border-box}
+.pg-bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center;z-index:0}
+.pg-ust{position:absolute;inset:0;z-index:1;background:linear-gradient(180deg,rgba(20,28,44,.86),rgba(20,28,44,0) 22%)}
+.pg-kart{background:rgba(247,240,230,.95);color:#22304A;border-radius:24px;padding:44px 48px;box-shadow:0 24px 60px rgba(20,28,44,.25)}
+.pg-kart h1{color:#22304A;font-size:clamp(44px,4.6vw,62px)!important}.pg-kart h1 em{color:#B4532F!important}
+.pg-kart .et{color:#B4532F!important}
+.pg-kart p{color:#4a5468!important}.pg-kart p b{color:#B4532F!important}
+.pg-kart .btn.c{color:#22304A!important;border-color:#22304A!important}
+.pg-kart .rozet-rapor{background:#EFE5D6!important;color:#22304A!important;border-color:#DCCDB8!important}
+.pg-kart .rozet-rapor span span{color:#B4532F!important}
+@media (max-width:900px){
+ .pg-bg{height:46vh;object-position:68% center}
+ .pg-ust{height:46vh;background:linear-gradient(180deg,rgba(20,28,44,.85),rgba(20,28,44,0) 40%,rgba(34,48,74,0) 70%,#22304A 100%)}
+ .pg-hero>.hero-g{padding-top:30vh!important;padding-bottom:40px!important}
+ .pg-kart{padding:26px 22px}
+}
+</style>
 </head>
 <body>
 <div class="ana pr">
 
-<section style="padding:0; background:#1c2537; color:#FFF8EE">
+<section class="pg-hero" style="padding:0; background:#22304A; color:#FFF8EE">
+<img class="pg-bg" src="assets/yeni/img/program-masa.jpg" alt="" fetchpriority="high"><div class="pg-ust"></div>
 <header class="w" style="padding-top:24px; padding-bottom:24px; display:flex; flex-wrap:wrap; align-items:center; gap:24px">
 <a href="index.html" style="display:flex; align-items:center; gap:12px; text-decoration:none">
 <img src="assets/yeni/img/logo-ikon.png" alt="" style="width:44px; height:44px">
@@ -104,7 +126,7 @@
 </nav>
 </header>
 <div class="w hero-g" style="display:flex; gap:48px; align-items:center; padding-top:40px; padding-bottom:80px">
-<div style="flex:1 1 520px; min-width:0">
+<div class="pg-kart" style="flex:0 1 640px; min-width:0">
 <div class="et" style="color:#F0A182">ENNEAGRAM PROGRAMI · ONLINE · CANLI · İKİ KOÇLA</div>
 <h1 style="font-size:58px; line-height:1.06; letter-spacing:-.01em; margin-bottom:22px">Kendinizi, sizi hiç tanımayan insanların aynasında <em style="color:#F0A182">daha net</em> görebilirsiniz.</h1>
 <p style="font-size:19px; line-height:1.6; margin:0 0 30px; color:#EDE6DA; max-width:560px">Nilay ve Yiğit ile Zoom'da canlı, dönemlik bir Enneagram eğitimi. Tek başınıza başvurun; gerisini farklı bakışlarla birlikte keşfedersiniz.</p>
@@ -118,7 +140,6 @@
 <span style="display:flex; flex-direction:column; gap:2px"><b style="font-size:15.5px">Program sonunda: iki koçtan size özel mizaç raporu</b><span style="font-size:13.5px; color:#F0A182; font-weight:600">Örnek sayfaya bakın ↓</span></span>
 </a>
 </div>
-<img src="assets/yeni/img/program-cember.jpg" alt="Aydınlık bir salonda yerde çember halinde oturup sohbet eden bir grup" style="flex:1 1 440px; width:440px; height:500px; object-fit:cover; border-radius:28px; min-width:0">
 </div>
 </section>
 

@@ -1,6 +1,6 @@
 """YouTube kanalındaki yeni bölümleri bulup assets/bolumler.json'a yazar.
 Kural: Shorts olmayan ve başlığında "Tip N" geçen ilk video o tipin bölümüdür.
-"Enneagram'a Giriş" ya da "Bölüm 1" geçen video giriş bölümüdür.
+"Can Çıkar, Huy Çıkmaz", "Enneagram'a Giriş" ya da "Bölüm 1" geçen video giriş bölümüdür.
 Elle düzeltme: assets/bolumler_elle.json (aynı biçim) her zaman önceliklidir."""
 import json, os, re, sys, urllib.request
 import xml.etree.ElementTree as ET
@@ -39,8 +39,8 @@ videolar.sort()  # en eski önce: aynı tip için ilk yayınlanan esas bölümd�
 eski = oku(DOSYA)
 yeni = dict(eski)
 for tarih, baslik, link in videolar:
-    b = baslik.casefold()
-    if 'enneagram\'a giriş' in b or 'enneagrama giriş' in b or re.search(r'\bbölüm\s*0?1\b', b):
+    b = baslik.replace('I', 'ı').replace('İ', 'i').casefold()
+    if 'can çıkar' in b or 'huy çıkmaz' in b or 'enneagram\'a giriş' in b or 'enneagrama giriş' in b or re.search(r'\bbölüm\s*0?1\b', b):
         yeni.setdefault('giris', {'url': link, 'baslik': baslik, 'tarih': tarih[:10]})
         continue
     m = re.search(r'\btip\s*([1-9])\b', b)
