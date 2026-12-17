@@ -1,7 +1,7 @@
 window.KONU_TESTLERI = {
  "hayir": {
   "baslik": "Hayır diyemediğinizde içinizde ne oluyor?",
-  "giris": "Bu 7 soru, “tabii” dediğiniz anlardan yola çıkarak hangi merkezden tepki verdiğinizi görmenize yardım eder. Doğru ya da yanlış cevap yok; size en yakın geleni seçin.",
+  "giris": "Bu yedi soru, “tabii” dediğiniz anlardan yola çıkarak hangi merkezden tepki verdiğinizi görmenize yardım eder. Doğru ya da yanlış cevap yok; size en yakın geleni seçin.",
   "sorular": [
    {
     "t": "Biri sizden yardım istediğinde “tabii” demenizin ardında en çok hangisi vardır?",
@@ -45,7 +45,7 @@ window.KONU_TESTLERI = {
     "o": [
      [
       "Z",
-      "“Bir bakayım, sana dönerim,” derim ama kafamda çoktan evet demişimdir."
+      "“Bir bakayım, sana dönerim” derim ama kafamda çoktan evet demişimdir."
      ],
      [
       "D",
@@ -53,7 +53,7 @@ window.KONU_TESTLERI = {
      ],
      [
       "B",
-      "“Tamam, gelirim, hallederiz,” derim; düşünmeden kabul etmişimdir."
+      "“Tamam, gelirim, hallederiz” derim; düşünmeden kabul etmişimdir."
      ]
     ]
    },
@@ -170,10 +170,10 @@ window.KONU_TESTLERI = {
  },
  "yorgun": {
   "baslik": "Yorgunken bile neden duramıyorsunuz?",
-  "giris": "Bu 7 soru, dinlenemediğiniz anlardan yola çıkarak hangi merkezden tepki verdiğinizi görmenize yardım eder. Tatil, e-posta, yapılacaklar listesi... Size en yakın geleni seçin.",
+  "giris": "Bu yedi soru, dinlenemediğiniz anlardan yola çıkarak hangi merkezden tepki verdiğinizi görmenize yardım eder. Tatil, e-posta, yapılacaklar listesi… Size en yakın geleni seçin.",
   "sorular": [
    {
-    "t": "Yorgun olduğunuzu bildiğiniz halde çalışmayı sürdürmenizin ardında en çok hangisi vardır?",
+    "t": "Yorgun olduğunuzu bildiğiniz hâlde çalışmayı sürdürmenizin ardında en çok hangisi vardır?",
     "w": 2,
     "o": [
      [
@@ -339,7 +339,7 @@ window.KONU_TESTLERI = {
  },
  "kavga": {
   "baslik": "Aynı kavgada aslında neyi konuşuyorsunuz?",
-  "giris": "Konu bulaşık, geç kalmak ya da telefon olabilir; bu 7 soru, tekrar eden kavgalarınızdan yola çıkarak hangi merkezden tepki verdiğinizi görmenize yardım eder. Partnerinizi değil, kendi tepkinizi düşünerek cevaplayın.",
+  "giris": "Konu bulaşık, geç kalmak ya da telefon olabilir; bu yedi soru, tekrar eden kavgalarınızdan yola çıkarak hangi merkezden tepki verdiğinizi görmenize yardım eder. Partnerinizi değil, kendi tepkinizi düşünerek cevaplayın.",
   "sorular": [
    {
     "t": "Tekrar eden bir tartışmada en derinde asıl istediğiniz şey hangisine daha yakın?",
@@ -474,7 +474,7 @@ window.KONU_TESTLERI = {
     "dene": "Bu hafta bir tartışma başlarken konuyu değil ihtiyacınızı söyleyin: “Aslında fark edilmek istiyorum.”"
    },
    "Z": {
-    "yorum": "Bu konuda sizi zorlayan şey, tartışmanın ilişkinin geleceğine dair uyandırdığı kaygı olabilir; küçük bir konu, büyük bir “Ya ...?” sorusuna dönüşüyor olabilir.",
+    "yorum": "Bu konuda sizi zorlayan şey, tartışmanın ilişkinin geleceğine dair uyandırdığı kaygı olabilir; küçük bir konu, büyük bir “Ya…?” sorusuna dönüşüyor olabilir.",
     "dene": "Bu hafta bir kavgadan sonra kafanızdaki en kötü senaryoyu yazın, yanına da elinizdeki somut bilgiyi ekleyin."
    },
    "B": {
@@ -507,8 +507,8 @@ window.KONU_TESTLERI = {
   }
  },
  "gece": {
-  "baslik": "Gece 2'de sizi uyanık tutan ne?",
-  "giris": "Bu 7 soru, uyuyamadığınız gecelerden yola çıkarak hangi merkezden tepki verdiğinizi görmenize yardım eder. Son uykusuz gecenizi düşünün ve size en yakın geleni seçin.",
+  "baslik": "Gece 2’de sizi uyanık tutan ne?",
+  "giris": "Bu yedi soru, uyuyamadığınız gecelerden yola çıkarak hangi merkezden tepki verdiğinizi görmenize yardım eder. Son uykusuz gecenizi düşünün ve size en yakın geleni seçin.",
   "sorular": [
    {
     "t": "Uyuyamadığınız bir gecede ne olsa rahatlarsınız?",
@@ -644,7 +644,7 @@ window.KONU_TESTLERI = {
    },
    "Z": {
     "yorum": "Bu konuda sizi zorlayan şey, zihninizin güven bulmak için durmadan senaryo üretmesi olabilir; gece, kaygının sesinin en çok duyulduğu saat olabilir.",
-    "dene": "Bu hafta yatmadan önce kafanızdaki üç konuyu bir kâğıda yazın ve yanına “Yarın saat 10'da bakacağım” notunu ekleyin."
+    "dene": "Bu hafta yatmadan önce kafanızdaki üç konuyu bir kâğıda yazın ve yanına “Yarın saat 10’da bakacağım” notunu ekleyin."
    },
    "B": {
     "yorum": "Bu konuda sizi uyanık tutan şey, gün içinde söyleyemediğiniz ya da bastırdığınız öfke olabilir; bedeniniz o gerginliği geceye taşıyor olabilir.",
@@ -677,7 +677,7 @@ window.KONU_TESTLERI = {
  },
  "ergen": {
   "baslik": "Ergen çocuğunuzla konuşurken sizde ne oluyor?",
-  "giris": "Bu test çocuğunuzu değil, sizi anlamak için. 7 soru, ergen çocuğunuzla yaşadığınız gündelik sahnelerden yola çıkarak hangi merkezden tepki verdiğinizi görmenize yardım eder.",
+  "giris": "Bu test çocuğunuzu değil, sizi anlamak için. Yedi soru, ergen çocuğunuzla yaşadığınız gündelik sahnelerden yola çıkarak hangi merkezden tepki verdiğinizi görmenize yardım eder.",
   "sorular": [
    {
     "t": "Çocuğunuzla ilişkinizde en çok neyi istersiniz?",
@@ -846,7 +846,7 @@ window.KONU_TESTLERI = {
  },
  "toplanti": {
   "baslik": "Toplantıda konuşurken ya da susarken sizde ne oluyor?",
-  "giris": "Bu 7 soru, toplantılardaki gündelik sahnelerden yola çıkarak iş hayatında hangi merkezden tepki verdiğinizi görmenize yardım eder. Unvanınızı değil, içinizden geçeni düşünerek cevaplayın.",
+  "giris": "Bu yedi soru, toplantılardaki gündelik sahnelerden yola çıkarak iş hayatında hangi merkezden tepki verdiğinizi görmenize yardım eder. Unvanınızı değil, içinizden geçeni düşünerek cevaplayın.",
   "sorular": [
    {
     "t": "Bir toplantıdan sizi en çok ne tatmin eder?",
@@ -854,7 +854,7 @@ window.KONU_TESTLERI = {
     "o": [
      [
       "D",
-      "Fikrimin beğenilmesi, katkımın görülmesi ve takdir edilmek."
+      "Fikrimin beğenilmesi, katkımın görülüp takdir edilmesi."
      ],
      [
       "B",
@@ -1015,7 +1015,7 @@ window.KONU_TESTLERI = {
  },
  "odev": {
   "baslik": "Ödev başında sizde ne oluyor?",
-  "giris": "Bu test, “Beş dakikalık ödev, yarım saatlik kavgaya dönüşüyor.” meselesine özel ve çocuğunuzu değil, sizi anlamak için hazırlandı. 7 soruyu ödev başındaki anları düşünerek cevaplayın; sonunda hangi merkezden tepki verdiğinizi göreceksiniz.",
+  "giris": "Bu test, “Beş dakikalık ödev, yarım saatlik kavgaya dönüşüyor.” meselesine özel ve çocuğunuzu değil, sizi anlamak için hazırlandı. Yedi soruyu ödev başındaki anları düşünerek cevaplayın; sonunda hangi merkezden tepki verdiğinizi göreceksiniz.",
   "sorular": [
    {
     "t": "Çocuğunuza ödevde yardım ederken en çok neyi istersiniz?",
@@ -1151,7 +1151,7 @@ window.KONU_TESTLERI = {
    },
    "Z": {
     "yorum": "Bu konuda sizi zorlayan şey, bugünkü küçük bir takılmayı geleceğe dair bir işarete dönüştüren kaygı olabilir; anlatıp kontrol ettikçe masa daha da gerilebilir.",
-    "dene": "Bu hafta ödev sırasında aklınıza gelen “Ya ...?” düşüncelerini bir kenara not edin ve ödev bitene kadar yalnızca önünüzdeki soruya odaklanın."
+    "dene": "Bu hafta ödev sırasında aklınıza gelen “Ya…?” düşüncelerini bir kenara not edin ve ödev bitene kadar yalnızca önünüzdeki soruya odaklanın."
    },
    "B": {
     "yorum": "Bu konuda sizi zorlayan şey, iş uzadıkça yükselen sabırsızlık ve gerginlik olabilir; işi hemen düzeltme isteğiniz, çocuğunuzun kendi başına deneme alanını daraltıyor olabilir.",
