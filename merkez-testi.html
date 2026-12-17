@@ -468,7 +468,7 @@ var C = {
 var $ = function (id) { return document.getElementById(id); };
 var KONU = (new URLSearchParams(location.search)).get('konu');
 var T = (window.KONU_TESTLERI || {})[KONU];
-var META = {hayir:['01','Hayır diyemiyorum, sonra kızıyorum.','kutular.jpg'],yorgun:['02','Yorgunum ama duramıyorum.','yorgun.jpg'],kavga:['03','Bulaşık bahane, kavga sebebi başka.','kavga.jpg'],gece:['04','Gece 2\'de zihnim susmuyor.','gece-tavan.jpg'],ergen:['05','Ergen çocuğuma ne desem ters gidiyor.','sofra-aile.jpg'],toplanti:['06','Toplantıda biri hep konuşuyor, biri hep susuyor.','ofis.jpg'],odev:['07','Beş dakikalık ödev, yarım saatlik kavgaya dönüşüyor.','ebeveyn.jpg']};
+var META = {hayir:['01','Hayır diyemiyorum, sonra kızıyorum.','kutular.jpg'],yorgun:['02','Yorgunum ama duramıyorum.','yorgun.jpg'],kavga:['03','Bulaşık bahane, kavga sebebi başka.','kavga.jpg'],gece:['04','Gece 2\'de zihnim susmuyor.','gece-tavan.jpg'],ergen:['05','Ergen çocuğuma ne desem ters gidiyor.','ergen-salon.jpg'],toplanti:['06','Toplantıda biri hep konuşuyor, biri hep susuyor.','ofis.jpg'],odev:['07','Beş dakikalık ödev, yarım saatlik kavgaya dönüşüyor.','ebeveyn.jpg']};
 if (T) {
   Q = T.sorular;
   var m = META[KONU];
@@ -673,5 +673,6 @@ render();
     else if(e.key==='ArrowLeft'){ var gb=document.getElementById('geri'); if(gb&&gb.offsetParent){ e.preventDefault(); gb.click(); } } });
 })();
 </script>
+<p class="yz-not" style="text-align:center;font:12px/1.5 Manrope,sans-serif;opacity:.55;margin:24px 16px 20px">Sitedeki bazı görseller yapay zekâ ile üretilmiştir. · © 2026 Tipik Meseleler</p>
 </body>
 </html>
