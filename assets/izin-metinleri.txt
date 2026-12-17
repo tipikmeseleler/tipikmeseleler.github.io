@@ -1,0 +1,7 @@
+Tipik Meseleler · E-posta izni metinleri (sürüm kaydı)
+
+PROG-v1 (17.12.2026, Enneagram Programı ön kaydı):
+Enneagram Programı'nın kayıtları açıldığında Tipik Meseleler'in bana e-postayla duyuru göndermesine izin veriyorum. İznimi istediğim zaman, gelen e-postadaki bağlantıyla ya da tipikmeseleler@gmail.com adresine yazarak geri alabilirim.
+
+TEST-v1 (17.12.2026, kapsamlı test "haber verin"):
+Kapsamlı test satışa açıldığında Tipik Meseleler'in bana e-postayla duyuru göndermesine izin veriyorum. İznimi istediğim zaman, gelen e-postadaki bağlantıyla ya da tipikmeseleler@gmail.com adresine yazarak geri alabilirim.
