@@ -1,3 +1,4 @@
 User-agent: *
 Allow: /
-Disallow: /test.html
+
+Sitemap: https://tipikmeseleler.com/sitemap.xml
