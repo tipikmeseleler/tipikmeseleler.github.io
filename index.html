@@ -87,11 +87,16 @@ a{color:inherit}a:hover{opacity:.85}
  .hs{height:100svh;min-height:640px}
  .hs-giris>div:last-child{padding:96px 20px 120px !important;justify-content:flex-end !important}
  .hs-foto{object-position:62% 30%}
- .hs-foto[src*="tip-8"]{object-position:80% 30%}
- .hs-foto[src*="tip-6"]{object-position:72% 30%}
- .hs-foto[src*="tip-1"]{object-position:84% 30%}
- .hs-tip .hs-katman{background:linear-gradient(0deg,var(--alt) 0%,rgba(0,0,0,.55) 55%,rgba(0,0,0,.10) 100%)}
- .hs-tip.d{--alt:rgba(92,40,22,.95)}.hs-tip.z{--alt:rgba(18,56,54,.95)}.hs-tip.b{--alt:rgba(16,24,40,.95)}
+ .hs-tip{background:var(--alt)}
+ .hs-tip .hs-foto{top:56px;bottom:auto;height:44%;object-position:100% 50%}
+ .hs-foto[src*="tip-2"]{object-position:80% 50%}
+ .hs-foto[src*="tip-3"]{object-position:88% 50%}
+ .hs-foto[src*="tip-6"]{object-position:92% 50%}
+ .hs-foto[src*="tip-8"]{object-position:95% 50%}
+ .hs-foto[src*="tip-9"]{object-position:86% 50%}
+ .hs-tip .hs-katman{top:56px;background:linear-gradient(180deg,rgba(0,0,0,0) 0%,rgba(0,0,0,0) 30%,var(--alt) 46%,var(--alt) 100%)}
+ .hs-tip .hs-katman::after{display:none}
+ .hs-tip.d{--alt:#5C2816}.hs-tip.z{--alt:#123836}.hs-tip.b{--alt:#101828}
  .hs-tip{align-items:flex-end}
  .hs-ic{padding:0 20px 168px}
  .hs .hs-no{font-size:clamp(96px,28vw,124px) !important;line-height:.9 !important}
