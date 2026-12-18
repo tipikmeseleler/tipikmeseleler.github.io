@@ -33,7 +33,7 @@
   var sayfa = function (h) { return canli ? h : '#'; };
   var ogeler = [
     ['Enneagram nedir?', sayfa('enneagram.html')], ['Tipik meseleler', '#meseleler'], ['Bölümler', '#bolumler'],
-    ['Koçlarımız', '#koclar'], ['Bireysel koçluk', sayfa('bireysel-kocluk.html')],
+    ['Koçlarımız', sayfa('koclarimiz.html')], ['Bireysel koçluk', sayfa('bireysel-kocluk.html')],
     ['Enneagram Programı', sayfa('grup-egitimleri.html')], ['İletişim', sayfa('iletisim.html')]
   ];
   ogeler = ogeler.map(function (o) { return (o[1].charAt(0) === '#' && !document.querySelector(o[1])) ? [o[0], (canli ? 'index.html' : 'index.html') + o[1]] : o; });
