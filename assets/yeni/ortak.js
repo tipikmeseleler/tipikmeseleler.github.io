@@ -32,7 +32,7 @@
   var test = canli ? 'merkez-testi.html' : 'test.html';
   var sayfa = function (h) { return canli ? h : '#'; };
   var ogeler = [
-    ['Enneagram nedir?', sayfa('enneagram.html')], ['Tipik meseleler', '#meseleler'], ['Bölümler', '#bolumler'],
+    ['Enneagram nedir?', sayfa('enneagram.html')], ['Tipik meseleler', '#meseleler'], ['Bölümler', sayfa('bolumler.html')],
     ['Koçlarımız', sayfa('koclarimiz.html')], ['Bireysel koçluk', sayfa('bireysel-kocluk.html')],
     ['Enneagram Programı', sayfa('grup-egitimleri.html')], ['İletişim', sayfa('iletisim.html')]
   ];
