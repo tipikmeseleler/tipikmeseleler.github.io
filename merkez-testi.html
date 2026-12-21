@@ -3,12 +3,12 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Hangi merkezden bakıyorsunuz? · Ücretsiz Enneagram merkez testi · Tipik Meseleler</title>
+<title>Ücretsiz Enneagram merkez testi: Baskın merkeziniz hangisi?</title>
 
-<meta name="description" content="8 soruda Enneagram merkezinizi bulun: duygu, zihin ya da beden. Ücretsiz, kayıt ve e-posta gerektirmez.">
+<meta name="description" content="Ücretsiz Enneagram merkez testi: 8 soruda baskın merkezinizi keşfedin. Duygu, zihin ya da beden? Kayıt ve e-posta gerekmez.">
 <link rel="canonical" href="https://tipikmeseleler.com/merkez-testi.html">
-<meta property="og:title" content="Hangi merkezden bakıyorsunuz? · Ücretsiz Enneagram merkez testi · Tipik Meseleler">
-<meta property="og:description" content="8 soruda Enneagram merkezinizi bulun: duygu, zihin ya da beden. Ücretsiz, kayıt ve e-posta gerektirmez.">
+<meta property="og:title" content="Ücretsiz Enneagram merkez testi: Baskın merkeziniz hangisi?">
+<meta property="og:description" content="Ücretsiz Enneagram merkez testi: 8 soruda baskın merkezinizi keşfedin. Duygu, zihin ya da beden? Kayıt ve e-posta gerekmez.">
 <meta property="og:image" content="https://tipikmeseleler.com/assets/img/og/og-merkez-testi.jpg">
 <meta property="og:url" content="https://tipikmeseleler.com/merkez-testi.html">
 <meta property="og:type" content="website">
@@ -200,6 +200,7 @@ p{margin:0}
  body.ad-sonuc #yeniden{justify-self:center;width:auto;padding-left:28px;padding-right:28px}
  body.ad-sonuc #sonuc>a:last-child{justify-self:center}
 }
+@media (max-width:380px){#girisEtiket{letter-spacing:.06em;font-size:11px}}
 </style>
 </head>
 <body>
@@ -226,10 +227,10 @@ p{margin:0}
   </div>
 
   <div id="giris" style="display:flex;flex-direction:column;gap:20px">
-    <div class="etiket" id="girisEtiket">ÜCRETSİZ · 8 SORU · 2 DAKİKA · KAYIT YOK</div>
+    <div class="etiket" id="girisEtiket">ÜCRETSİZ ENNEAGRAM MERKEZ TESTİ · 8 SORU</div>
     <div id="konuKutu" hidden style="display:flex;gap:12px;align-items:center;background:#FFFDF9;border:1px solid #DCCDB8;border-radius:14px;padding:10px"><img id="konuFoto" src="" alt="" style="width:64px;height:64px;object-fit:cover;border-radius:10px;flex:none"><div style="display:flex;flex-direction:column;gap:2px"><small style="font-size:11px;font-weight:700;letter-spacing:.12em;color:#B4532F" id="konuNo"></small><b style="font-family:Newsreader,Georgia,serif;font-weight:500;font-size:18px;line-height:1.25" id="konuAd"></b></div></div>
-    <h1 id="girisBaslik">Hangi merkezden bakıyorsunuz?</h1>
-    <p class="metin" id="girisMetin">Enneagram’daki dokuz tip üç merkezde toplanır. Bu test tipinizi değil, merkezinizi gösterir: keşfin ilk durağı.</p>
+    <h1 id="girisBaslik">Baskın merkeziniz hangisi?</h1>
+    <p class="metin" id="girisMetin">Hangi merkezden bakıyorsunuz? Enneagram’daki dokuz tip üç merkezde toplanır. Bu test tipinizi değil, merkezinizi gösterir: keşfin ilk durağı.</p>
     <div class="uc">
       <div style="background:#B4532F"><b>Duygu</b><small>Tip 2 · 3 · 4</small><span>“Beni gerçekten görüyorlar mı?”</span></div>
       <div style="background:#307C78"><b>Zihin</b><small>Tip 5 · 6 · 7</small><span>“Güvende miyim?”</span></div>
@@ -256,7 +257,7 @@ p{margin:0}
   <div id="sonuc" hidden style="display:flex;flex-direction:column;gap:18px">
     <div class="s-bant" id="sonucBant"><div class="s-sol">
     <div class="etiket" id="sonucEtiket"></div>
-    <h1 id="sonucBaslik" style="font-size:31px;line-height:1.12"></h1>
+    <h2 id="sonucBaslik" style="font-size:31px;line-height:1.12"></h2>
     <p class="metin" id="ikiliMetin" hidden></p>
     <div class="puanlar" id="puanlar"></div>
     <p class="soluk" id="puanAlt" style="margin-top:-8px"></p>
@@ -583,8 +584,8 @@ function result() {
   topKey = top;
   $('sonucEtiket').textContent = bonuslu
     ? (d.tur === 'uclu' ? 'ÜÇ MERKEZ DENGEDEYDİ · BONUS SORUYLA NETLEŞTİ' : 'İKİ MERKEZ YAKINDI · BONUS SORUYLA NETLEŞTİ')
-    : confirmed ? 'NET İŞARET · MOTİVASYON VE MÜCADELE AYNI YÖNDE' : 'BASKIN MERKEZİNİZ';
-  $('sonucBaslik').textContent = 'Baskın merkeziniz: ' + C[top].name.toLowerCase() + '.';
+    : confirmed ? 'NET İŞARET · MOTİVASYON VE MÜCADELE AYNI YÖNDE' : 'SONUCUNUZ';
+  $('sonucBaslik').textContent = 'Öne çıkan merkeziniz: ' + C[top].name.toLowerCase() + '.';
   // Kartın içindeki tek satır: yalnızca bonus sorulduysa, yakın merkez
   var yakinNot = null;
   if (bonuslu) {
