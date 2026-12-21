@@ -52,7 +52,7 @@
     pay.addEventListener('click', () => {
       const m = document.querySelector('#paymsg');
       m.textContent = pay.dataset.ready
-        ? 'Ödeme altyapısı kurulum aşamasında. Çok yakında buradan güvenli ödeme yapabileceksiniz.'
+        ? 'Ödeme altyapısı kurulum aşamasında. Yakında buradan güvenli ödeme yapabileceksiniz.'
         : 'Devam etmek için lütfen üç onay kutusunu da işaretleyin.';
       m.classList.add('show');
     });

@@ -19,7 +19,7 @@
     if (a.getAttribute('href') === '#') {
       e.preventDefault();
       var t = (a.textContent || '').replace(/\s+/g, ' ').trim();
-      show('“' + t.slice(0, 48) + (t.length > 48 ? '…' : '') + '” çok yakında burada. Hazırlıyoruz, takipte kalın.');
+      show('“' + t.slice(0, 48) + (t.length > 48 ? '…' : '') + '” yakında burada. Hazırlıyoruz, takipte kalın.');
     }
   });
 })();
@@ -80,8 +80,8 @@
   var canli = !!document.querySelector('a[href^="merkez-testi.html"]');
   var klasor = canli ? 'assets/yeni/video/' : 'video/';
   var KOC = [
-    { ad: 'nilay', dosya: 'nilay-mesaj.mp4', baslik: "Nilay'dan size bir mesaj var", etiket: "Nilay'dan size bir mesaj · 40 sn", yakinda: "Nilay'ın size kısa bir mesajı var; çok yakında burada." },
-    { ad: 'yigit', dosya: 'yigit-mesaj.mp4', baslik: "Yiğit'ten size bir mesaj var", etiket: "Yiğit'ten size bir mesaj · 40 sn", yakinda: "Yiğit'in size kısa bir mesajı var; çok yakında burada." }
+    { ad: 'nilay', dosya: 'nilay-mesaj.mp4', baslik: "Nilay'dan size bir mesaj var", etiket: "Nilay'dan size bir mesaj · 40 sn", yakinda: "Nilay'ın size kısa bir mesajı var; yayına hazırlanıyor." },
+    { ad: 'yigit', dosya: 'yigit-mesaj.mp4', baslik: "Yiğit'ten size bir mesaj var", etiket: "Yiğit'ten size bir mesaj · 40 sn", yakinda: "Yiğit'in size kısa bir mesajı var; yayına hazırlanıyor." }
   ];
   KOC.forEach(function (k) {
     var img = bolum.querySelector('img[src*="' + k.ad + '"]');
