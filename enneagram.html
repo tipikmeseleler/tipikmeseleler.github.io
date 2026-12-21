@@ -45,8 +45,8 @@
  .en-merkezler,.en-tipler{width:calc(100% + 348px)!important;max-width:none!important}
  .en-merkezler{display:grid!important;grid-template-columns:repeat(3,1fr)!important;gap:16px!important}
  .en-merkezler .en-merkez{min-height:300px}
- .en-tipler{display:grid!important;grid-template-columns:repeat(3,1fr)!important;gap:16px!important}
- .en-tipler .en-grup{display:flex!important;flex-direction:column!important;gap:10px!important;margin:0!important}
+ .en-tipler{display:grid!important;grid-template-columns:repeat(3,1fr)!important;gap:16px!important} .en-tipler{row-gap:0!important}
+ .en-tipler .en-grup{display:grid!important;grid-row:span 4;grid-template-rows:subgrid;row-gap:10px!important;margin:0!important}
  .en .en-cagri{display:none}
  .en-bol{font-size:18px;line-height:1.7}.en-bol h2{font-size:40px!important}
 }
