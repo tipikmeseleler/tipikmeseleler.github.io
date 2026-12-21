@@ -50,7 +50,7 @@
 .pr details p{margin:12px 0 0;line-height:1.6;color:#4a5468}
 .pr form{background:#FFFDF9;border-radius:24px;padding:32px;display:flex;flex-direction:column;gap:16px;color:#22304A}
 .pr label{display:flex;flex-direction:column;gap:6px;font-weight:600;font-size:14.5px}
-.pr input[type=text],.pr input[type=email],.pr textarea{font:inherit;font-weight:400;padding:14px 16px;border:1.5px solid #DCCDB8;border-radius:12px;background:#fff;color:#22304A}
+.pr input[type=text],.pr input[type=email],.pr input[type=tel],.pr textarea{font:inherit;font-weight:400;padding:14px 16px;border:1.5px solid #DCCDB8;border-radius:12px;background:#fff;color:#22304A}
 .pr textarea{min-height:96px;resize:vertical}
 .pr .onay{flex-direction:row;align-items:flex-start;gap:10px;font-weight:400;font-size:13.5px;line-height:1.5;color:#4a5468}
 .pr .onay input{margin-top:3px;width:18px;height:18px;flex:none}
@@ -295,11 +295,12 @@
 <div>
 <div class="et" style="color:#F0A182">ÖN KAYIT</div>
 <h2 style="font-size:46px; line-height:1.1; margin-bottom:16px">Kayıtlar açılınca ilk siz bilin.</h2>
-<p style="font-size:17px; line-height:1.65; color:#d7dbe4; margin:0">Ön kayıt sizi hiçbir şeye bağlamaz. Dönem tarihi ve ücret belli olunca size tek bir e-posta göndeririz.</p>
+<p style="font-size:17px; line-height:1.65; color:#d7dbe4; margin:0">Ön kayıt sizi hiçbir şeye bağlamaz. Dönem tarihi ve ücret belli olunca ekibimizden biri sizi arayıp bilgi verir.</p>
 </div>
 <form id="onkayit" novalidate>
 <label>Adınız<input type="text" name="ad" required autocomplete="name"></label>
 <label>E-posta adresiniz<input type="email" name="eposta" required autocomplete="email"></label>
+<label>Telefon numaranız<input type="tel" name="tel" required autocomplete="tel" inputmode="tel" placeholder="05xx xxx xx xx" minlength="10" oninvalid="this.setCustomValidity('Lütfen sizi arayabileceğimiz bir telefon numarası yazın.')" oninput="this.setCustomValidity('')"><span style="display:block; font-weight:400; font-size:13.5px; line-height:1.5; color:#6b7385; margin-top:6px">Kayıtlar açılınca ekibimizden biri sizi arayıp bilgi verecek. Size uygun saatleri aşağıdaki kutuya yazabilirsiniz. Numaranızı yalnızca başvurunuzla ilgili sizi aramak (seans/program, tarih ve ücret bilgisi vermek) için kullanırız; tanıtım amaçlı arama yapmayız.</span></label>
 <label>Sizi Enneagram’a getiren soru nedir? <span style="font-weight:400; color:#6b7385">(isteğe bağlı; lütfen sağlıkla ilgili kişisel bilgi paylaşmayın)</span><textarea name="mesaj"></textarea></label>
 <input type="text" name="_honey" tabindex="-1" autocomplete="off" style="position:absolute; left:-9999px" aria-hidden="true">
 <label class="onay"><input type="checkbox" name="onay" required><span><a href="kvkk.html" target="_blank">KVKK Aydınlatma Metni</a>'ni okudum, anladım.</span></label>
@@ -343,8 +344,8 @@
     var body = new URLSearchParams();
     body.append(ENTRY.ad, ad);
     body.append(ENTRY.eposta, f.eposta.value.trim());
-    body.append(ENTRY.konu, 'Enneagram Programı ön kayıt (Aydınlatma okundu) [E-posta izni: Evet | metin: PROG-v1 | ' + new Date().toISOString() + ']');
-    body.append(ENTRY.mesaj, f.mesaj.value.trim());
+    body.append(ENTRY.konu, 'Enneagram Programı ön kayıt (Aydınlatma okundu) [form: program] [E-posta izni: Evet | metin: PROG-v1 | ' + new Date().toISOString() + ']');
+    var tel = f.tel ? f.tel.value.trim() : ''; body.append(ENTRY.mesaj, (tel ? 'Telefon: ' + tel + '\n\n' : '') + f.mesaj.value.trim());
     var btn = f.querySelector('button'); btn.disabled = true;
     fetch(GFORM, { method: 'POST', mode: 'no-cors', body: body }).then(function () {
       f.querySelectorAll('label,button').forEach(function (el) { el.style.display = 'none'; });
@@ -352,9 +353,9 @@
       msg.innerHTML = '';
       var b = document.createElement('b'); b.textContent = 'Teşekkürler, ' + (ad.split(' ')[0] || '') + '. Listedesiniz.';
       var p = document.createElement('p'); p.style.margin = '8px 0 12px';
-      p.textContent = 'Dönem tarihi ve ücret belli olduğunda size tek bir e-posta göndereceğiz; başka bir şey göndermeyeceğiz. Bu arada merak ederseniz 2 dakikalık testle merkezinize dair ilk ipucunu alabilir ya da Bölüm 1\'i dinleyebilirsiniz.';
+      p.textContent = 'Dönem tarihi ve ücret belli olduğunda ekibimizden biri sizi arayıp bilgi verecek. E-posta adresinize de kısa bir onay mesajı gönderdik. Bu arada merak ederseniz 2 dakikalık testle merkezinize dair ilk ipucunu alabilirsiniz.';
       var l = document.createElement('p'); l.style.margin = '0';
-      l.innerHTML = '<a href="merkez-testi.html" style="font-weight:700">Merkezime bir bakayım →</a> &nbsp; <a href="bolumler.html" style="font-weight:700">Bölüm 1\'i dinle →</a><br><span style="display:block; margin-top:10px">Dönem açılana kadar tipik meseleleri sosyal medyada konuşuyoruz: <a href="https://www.instagram.com/tipikmeseleler/" target="_blank" rel="noopener" style="font-weight:700">Instagram</a> · <a href="https://www.youtube.com/@TipikMeseleler" target="_blank" rel="noopener" style="font-weight:700">YouTube</a> · <a href="https://www.tiktok.com/@tipikmeseleler" target="_blank" rel="noopener" style="font-weight:700">TikTok</a> · <a href="https://x.com/tipikmeseleler" target="_blank" rel="noopener" style="font-weight:700">X</a></span><i>Nilay ve Yiğit</i>';
+      l.innerHTML = '<a href="merkez-testi.html" style="font-weight:700">Merkezime bir bakayım →</a> &nbsp; <a href="bolumler.html" style="font-weight:700">Bölümler →</a><br><span style="display:block; margin-top:10px">Dönem açılana kadar tipik meseleleri sosyal medyada konuşuyoruz: <a href="https://www.instagram.com/tipikmeseleler/" target="_blank" rel="noopener" style="font-weight:700">Instagram</a> · <a href="https://www.youtube.com/@TipikMeseleler" target="_blank" rel="noopener" style="font-weight:700">YouTube</a> · <a href="https://www.tiktok.com/@tipikmeseleler" target="_blank" rel="noopener" style="font-weight:700">TikTok</a> · <a href="https://x.com/tipikmeseleler" target="_blank" rel="noopener" style="font-weight:700">X</a></span><i>Nilay ve Yiğit</i>';
       msg.appendChild(b); msg.appendChild(p); msg.appendChild(l);
     }).catch(function () {
       btn.disabled = false;

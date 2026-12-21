@@ -50,7 +50,7 @@
 .pr details p{margin:12px 0 0;line-height:1.6;color:#4a5468}
 .pr form{background:#FFFDF9;border-radius:24px;padding:32px;display:flex;flex-direction:column;gap:16px;color:#22304A}
 .pr label{display:flex;flex-direction:column;gap:6px;font-weight:600;font-size:14.5px}
-.pr input[type=text],.pr input[type=email],.pr textarea{font:inherit;font-weight:400;padding:14px 16px;border:1.5px solid #DCCDB8;border-radius:12px;background:#fff;color:#22304A}
+.pr input[type=text],.pr input[type=email],.pr input[type=tel],.pr textarea{font:inherit;font-weight:400;padding:14px 16px;border:1.5px solid #DCCDB8;border-radius:12px;background:#fff;color:#22304A}
 .pr textarea{min-height:96px;resize:vertical}
 .pr .onay{flex-direction:row;align-items:flex-start;gap:10px;font-weight:400;font-size:13.5px;line-height:1.5;color:#4a5468}
 .pr .onay input{margin-top:3px;width:18px;height:18px;flex:none}
@@ -215,7 +215,7 @@
 </div>
 <div>
 <div class="adim" style="grid-template-columns:1fr; margin-top:0">
-<div><b>01</b><h3>Randevu talebi</h3><p>Aşağıdaki formu doldurun, size e-postayla döneriz.</p></div>
+<div><b>01</b><h3>Randevu talebi</h3><p>Aşağıdaki formu doldurun, sizi telefonla arayalım.</p></div>
 <div><b>02</b><h3>Tanışma görüşmesi</h3><p>İhtiyaçlarınızı ve beklentilerinizi konuşalım.</p></div>
 <div><b>03</b><h3>Online seanslar</h3><p>Size uygun takvimle birebir görüşmeler.</p></div>
 </div>
@@ -226,7 +226,7 @@
 <div class="w" style="max-width:860px">
 <div class="et">SIK SORULANLAR</div>
 <h2 style="font-size:40px; line-height:1.15; margin-bottom:24px">Aklınıza takılanlar</h2>
-<details><summary>Görüşmeler nasıl yapılıyor?</summary><p>Tüm görüşmeler online, görüntülü olarak yapılır. Bağlantı bilgisi randevunuz kesinleştiğinde e-postayla gönderilir.</p></details><details><summary>Enneagram tipimi bilmem gerekiyor mu?</summary><p>Hayır. Tipinizi birlikte keşfetmek sürecin bir parçası. İsterseniz önce 2 dakikalık testle merkezinize dair ilk ipucunu alabilirsiniz.</p></details><details><summary>Ücretler nedir?</summary><p>Ücret ve paket bilgisi için aşağıdaki formdan bize ulaşın; size e-postayla döneriz.</p></details><details><summary>Koçluk terapi mi?</summary><p>Hayır. Koçluk terapi değildir; teşhis ve tedavi içermez. Destek ihtiyacınız koçluğun kapsamını aşıyorsa sizi bir uzmana yönlendiririz.</p></details><details><summary>Konuştuklarımız gizli kalır mı?</summary><p>Evet, gizliliğe özen gösteririz. Görüşmelerde konuştuklarımızı kimseyle paylaşmayız; tek istisna yasal bir zorunluluk ya da sizin veya bir başkasının güvenliğini ciddi biçimde tehdit eden bir durumdur.</p></details>
+<details><summary>Görüşmeler nasıl yapılıyor?</summary><p>Tüm görüşmeler online, görüntülü olarak yapılır. Bağlantı bilgisi randevunuz kesinleştiğinde e-postayla gönderilir.</p></details><details><summary>Enneagram tipimi bilmem gerekiyor mu?</summary><p>Hayır. Tipinizi birlikte keşfetmek sürecin bir parçası. İsterseniz önce 2 dakikalık testle merkezinize dair ilk ipucunu alabilirsiniz.</p></details><details><summary>Ücretler nedir?</summary><p>Ücret ve paket bilgisi için aşağıdaki formdan bize ulaşın; sizi telefonla arayıp bilgi verelim.</p></details><details><summary>Koçluk terapi mi?</summary><p>Hayır. Koçluk terapi değildir; teşhis ve tedavi içermez. Destek ihtiyacınız koçluğun kapsamını aşıyorsa sizi bir uzmana yönlendiririz.</p></details><details><summary>Konuştuklarımız gizli kalır mı?</summary><p>Evet, gizliliğe özen gösteririz. Görüşmelerde konuştuklarımızı kimseyle paylaşmayız; tek istisna yasal bir zorunluluk ya da sizin veya bir başkasının güvenliğini ciddi biçimde tehdit eden bir durumdur.</p></details>
 </div>
 </section>
 <section id="randevu" style="background:#22304A; color:#F7F0E6">
@@ -234,12 +234,13 @@
 <div>
 <div class="et" style="color:#F0A182">TANIŞMA GÖRÜŞMESİ</div>
 <h2 style="font-size:46px; line-height:1.1; margin-bottom:16px">Önce bir tanışalım.</h2>
-<p style="font-size:17px; line-height:1.65; color:#d7dbe4; margin:0 0 14px">Formu doldurun, size e-postayla döneriz. Tanışma görüşmesi sizi hiçbir şeye bağlamaz.</p>
+<p style="font-size:17px; line-height:1.65; color:#d7dbe4; margin:0 0 14px">Formu doldurun, sizi telefonla arayalım. Tanışma görüşmesi sizi hiçbir şeye bağlamaz.</p>
 <p style="font-size:15px; line-height:1.6; color:#aeb6c6; margin:0">Henüz emin değil misiniz? <a href="merkez-testi.html" style="color:#F0A182; font-weight:700">Önce 2 dakikalık testle merkezinizi bulun →</a></p>
 </div>
 <form id="randevuForm" novalidate>
 <label>Adınız<input type="text" name="ad" required autocomplete="name"></label>
 <label>E-posta adresiniz<input type="email" name="eposta" required autocomplete="email"></label>
+<label>Telefon numaranız<input type="tel" name="tel" required autocomplete="tel" inputmode="tel" placeholder="05xx xxx xx xx" minlength="10" oninvalid="this.setCustomValidity('Lütfen sizi arayabileceğimiz bir telefon numarası yazın.')" oninput="this.setCustomValidity('')"><span style="display:block; font-weight:400; font-size:13.5px; line-height:1.5; color:#6b7385; margin-top:6px">Ekibimizden biri sizi arayıp tanışma görüşmesini planlayacak. Hangi saatlerde aranmak istediğinizi aşağıdaki kutuya yazabilirsiniz. Numaranızı yalnızca başvurunuzla ilgili sizi aramak (seans/program, tarih ve ücret bilgisi vermek) için kullanırız; tanıtım amaçlı arama yapmayız.</span></label>
 <label>Kısaca ne üzerine çalışmak istersiniz? <span style="font-weight:400; color:#6b7385">(isteğe bağlı; lütfen sağlıkla ilgili kişisel bilgi paylaşmayın)</span><textarea name="mesaj"></textarea></label>
 <input type="text" name="_honey" tabindex="-1" autocomplete="off" style="position:absolute; left:-9999px" aria-hidden="true">
 <label class="onay"><input type="checkbox" name="onay" required><span><a href="kvkk.html" target="_blank">KVKK Aydınlatma Metni</a>'ni okudum, anladım.</span></label>
@@ -267,13 +268,13 @@ var ENTRY = { ad: 'entry.1591403992', eposta: 'entry.737333273', konu: 'entry.15
     if (!f.reportValidity()) return; if (f._honey.value) return;
     var ad = f.ad.value.trim(); var body = new URLSearchParams();
     body.append(ENTRY.ad, ad); body.append(ENTRY.eposta, f.eposta.value.trim());
-    body.append(ENTRY.konu, 'Bireysel koçluk randevu talebi (Aydınlatma okundu)'); body.append(ENTRY.mesaj, f.mesaj ? f.mesaj.value.trim() : '');
+    body.append(ENTRY.konu, 'Bireysel koçluk randevu talebi (Aydınlatma okundu) [form: randevu]'); var tel = f.tel ? f.tel.value.trim() : ''; body.append(ENTRY.mesaj, (tel ? 'Telefon: ' + tel + '\n\n' : '') + (f.mesaj ? f.mesaj.value.trim() : ''));
     var btn = f.querySelector('button'); btn.disabled = true;
     fetch(GFORM, { method: 'POST', mode: 'no-cors', body: body }).then(function () {
       f.querySelectorAll('label,button,select').forEach(function (el) { el.style.display = 'none'; });
       msg.className = 'msg ok'; msg.innerHTML = '';
       var b = document.createElement('b'); b.textContent = 'Teşekkürler, ' + (ad.split(' ')[0] || '') + '.';
-      var p = document.createElement('p'); p.style.margin = '8px 0 0'; p.textContent = 'Talebiniz bize ulaştı. Size en kısa sürede e-postayla dönüp tanışma görüşmesi için bir zaman önereceğiz.';
+      var p = document.createElement('p'); p.style.margin = '8px 0 0'; p.textContent = 'Talebiniz bize ulaştı. Ekibimizden biri en kısa sürede sizi telefonla arayıp tanışma görüşmesi için bir zaman belirleyecek. E-posta adresinize de kısa bir onay mesajı gönderdik.';
       msg.appendChild(b); msg.appendChild(p);
     }).catch(function () {
       btn.disabled = false; msg.className = 'msg err';
