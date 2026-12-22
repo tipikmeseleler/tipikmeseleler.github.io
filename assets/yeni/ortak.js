@@ -122,7 +122,7 @@
       for (var k in ADLAR) if (a.href.indexOf(k) > -1) { a.setAttribute('aria-label', ADLAR[k] + "'da Tipik Meseleler (yeni sekmede açılır)"); break; }
     }
     var p = a.parentNode;
-    if (!p.closest('.takip-kart,.takip-yok') && p.querySelectorAll(secici).length >= 3 && gruplar.indexOf(p) < 0) gruplar.push(p);
+    if (!p.closest('.takip-kart,.takip-yok,.si-dug') && p.querySelectorAll(secici).length >= 3 && gruplar.indexOf(p) < 0) gruplar.push(p);
   });
   gruplar.forEach(function (p) {
     if (p.querySelector('.takip-et')) return;
