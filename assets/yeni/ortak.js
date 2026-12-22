@@ -28,7 +28,7 @@
 (function () {
   var ana = document.querySelector('.ana');
   if (!ana) return;
-  var canli = !!document.querySelector('a[href^="merkez-testi.html"]');
+  var canli = !!document.querySelector('a[href^="merkez-testi.html"], a[href^="iletisim.html"]');
   var test = canli ? 'merkez-testi.html' : 'test.html';
   var sayfa = function (h) { return canli ? h : '#'; };
   var ogeler = [
@@ -43,7 +43,7 @@
   bar.innerHTML =
     '<button type="button" class="m-ac" aria-label="Menüyü aç" aria-expanded="false" aria-controls="m-cekmece"><span></span><span></span><span></span></button>' +
     '<a href="#" class="m-logo" aria-label="Tipik Meseleler ana sayfa"><img src="' + logo + '" alt=""><b><i>TİPİK</i> MESELELER</b></a>' +
-    '<a href="' + test + '" class="m-cta">Merkezinizi bulun</a>';
+    '<a href="' + (test.indexOf('/') > -1 ? test.replace(/[^\/]*$/, '') : '') + 'iletisim.html" class="m-cta">Bize ulaşın</a>';
   var cek = document.createElement('div');
   cek.className = 'm-perde';
   cek.innerHTML =
@@ -76,7 +76,7 @@
 (function () {
   var bolum = document.getElementById('koclar');
   if (!bolum) return;
-  var canli = !!document.querySelector('a[href^="merkez-testi.html"]');
+  var canli = !!document.querySelector('a[href^="merkez-testi.html"], a[href^="iletisim.html"]');
   var klasor = canli ? 'assets/yeni/video/' : 'video/';
   var KOC = [
     { ad: 'nilay', dosya: 'nilay-mesaj.mp4', baslik: "Nilay'dan size bir mesaj var", etiket: "Nilay'dan size bir mesaj · 40 sn", yakinda: "Nilay'ın size kısa bir mesajı var; yayına hazırlanıyor." },
