@@ -1,131 +1,149 @@
 window.KONU_TESTLERI = {
  "hayir": {
   "baslik": "Hayır diyemediğinizde içinizde ne oluyor?",
-  "giris": "Bu yedi soru, “tabii” dediğiniz anlardan yola çıkarak hangi merkezden tepki verdiğinizi görmenize yardım eder. Doğru ya da yanlış cevap yok; size en yakın geleni seçin.",
+  "giris": "Bu sekiz soru, “tabii” dediğiniz anlardan yola çıkarak hangi merkezden tepki verdiğinizi görmenize yardım eder. Doğru ya da yanlış cevap yok; size en yakın geleni seçin.",
   "sorular": [
    {
-    "t": "Biri sizden yardım istediğinde “tabii” demenizin ardında en çok hangisi vardır?",
-    "w": 2,
-    "o": [
-     [
-      "D",
-      "Bana ihtiyaç duyulması, aranan ve sevilen biri olmak hoşuma gider."
-     ],
-     [
-      "Z",
-      "Hayır dersem ilişkinin güvenini sarsmaktan, sonrasında olacaklardan çekinirim."
-     ],
-     [
-      "B",
-      "Uzatmadan halledip kendi alanıma, kendi huzuruma dönmek isterim."
-     ]
-    ]
-   },
-   {
-    "t": "Pazar gecesi yorgun ve kırgın oturduğunuzda içinizde en çok hangisi baskındır?",
-    "w": 2,
-    "o": [
-     [
-      "B",
-      "Öfke: Hem kendime hem ona kızgınım; söylemesem de içimde kaynıyor."
-     ],
-     [
-      "D",
-      "Kırgınlık ve biraz mahcubiyet: “Beni yine görmediler, neden hep ben veriyorum?”"
-     ],
-     [
-      "Z",
-      "Endişe: “Hayır deseydim ne olurdu, şimdi işlerim yetişecek mi?”"
-     ]
-    ]
-   },
-   {
-    "t": "Arkadaşınız “Cumartesi taşınıyorum, gelir misin?” dediğinde ağzınızdan çıkan ilk cümle hangisine benzer?",
-    "w": 1,
-    "o": [
-     [
-      "Z",
-      "“Bir bakayım, sana dönerim” derim ama kafamda çoktan evet demişimdir."
-     ],
-     [
-      "D",
-      "“Tabii canım, sana yardım etmezsem kime edeceğim!”"
-     ],
-     [
-      "B",
-      "“Tamam, gelirim, hallederiz” derim; düşünmeden kabul etmişimdir."
-     ]
-    ]
-   },
-   {
-    "t": "Taşınma günü kutuları taşırken içinizden en çok ne geçer?",
-    "w": 1,
-    "o": [
-     [
-      "B",
-      "Sesimi çıkarmadan işi bitiririm ama içimde sessiz bir gerginlik birikir."
-     ],
-     [
-      "Z",
-      "Bitince ne kadar iş birikeceğini, haftayı nasıl toparlayacağımı hesaplarım."
-     ],
-     [
-      "D",
-      "Ne kadar emek verdiğimi fark etmelerini, bir teşekkür duymayı beklerim."
-     ]
-    ]
-   },
-   {
-    "t": "Bir dahaki sefer için kendinize sorduğunuz soru hangisine daha yakın?",
+    "t": "Daha önceden planınız olduğu hâlde bir yakınınız sizden yardım istediğinde hayır demenizi en çok ne zorlaştırır?",
     "w": 1,
     "o": [
      [
       "D",
-      "“Hayır dersem beni yine sever mi, bencil görünür müyüm?”"
-     ],
-     [
-      "B",
-      "“Neden sınırımı koruyamıyorum? Benim yerime kimse karar vermemeli.”"
+      "Ona sırt çevirmişim gibi hissetmek."
      ],
      [
       "Z",
-      "“Hayır demenin en güvenli yolu ne, önceden ne söylesem?”"
+      "Yarın benim ona ihtiyacım olduğunda ne olacağını düşünmek."
+     ],
+     [
+      "B",
+      "O anda tatsızlık çıkmasıyla uğraşmak istememek."
      ]
     ]
    },
    {
-    "t": "Sonunda bir kez “hayır” dediğinizde ilk ne hissedersiniz?",
+    "t": "İş arkadaşınız yetiştiremeyeceğini düşündüğü kendi işlerinden birini yapmanızı istediğinde ilk içinizden hangisi geçer?",
     "w": 1,
     "o": [
      [
       "Z",
-      "Kafamda senaryolar dönmeye başlar: “Ya bozulursa, ya bir daha aramazsa?”"
+      "Kabul edersem kendi işlerimi nasıl yetiştireceğim?"
      ],
      [
       "D",
-      "Onun gözündeki yerimi kaybettim mi diye içim burkulur."
+      "Benden yardım bekliyor, onu yüzüstü bırakmak istemem."
      ],
      [
       "B",
-      "Doğru olanı yaptığımı bilirim ama söyleyiş biçimimi içimden eleştiririm."
+      "En iyisi ben yapayım, en azından içime sinecek şekilde yapılır."
      ]
     ]
    },
    {
-    "t": "Bu konuda kendinizi üç kelimeyle anlatsanız hangisi size daha yakın?",
+    "t": "İstemediğiniz hâlde birine evet dediğinizde sonrasında en çok hangisi canınızı sıkar?",
     "w": 1,
     "o": [
      [
       "B",
-      "Dayanıklı, uyumlu, sorumluluk sahibi"
+      "Sırf ortam bozulmasın diye kendi isteğimden vazgeçmiş olmak."
      ],
      [
       "D",
-      "Cömert, şefkatli, ilgili"
+      "Yardım ettiğim kişinin bunu sıradan bir şeymiş gibi karşılaması."
      ],
      [
       "Z",
-      "Tedbirli, sadık, düşünceli"
+      "Söz verdiğim için diğer işlerimin aksama ihtimali."
+     ]
+    ]
+   },
+   {
+    "t": "Birine yardım ettikten sonra hangisi sizi daha çok rahatlatır?",
+    "w": 1,
+    "o": [
+     [
+      "D",
+      "Verdiğim emeği fark edip içtenlikle teşekkür etmesi."
+     ],
+     [
+      "Z",
+      "Kendi işlerimi yetiştirmek için hâlâ yeterli zamanımın olduğunu bilmek."
+     ],
+     [
+      "B",
+      "Benden başka bir şey istenmeden kendi programıma dönebilmek."
+     ]
+    ]
+   },
+   {
+    "t": "Bir isteği geri çevirdiniz ve karşı taraf sessiz kaldı. İlk içinizden hangisi geçer?",
+    "w": 1,
+    "o": [
+     [
+      "Z",
+      "Ya bir gün benim ona ihtiyacım olduğunda o da beni geri çevirirse?"
+     ],
+     [
+      "B",
+      "Kararımı verdim, umarım konu burada kapanır."
+     ],
+     [
+      "D",
+      "Galiba onu kırdım."
+     ]
+    ]
+   },
+   {
+    "t": "Birisi hayır demenize rağmen ısrar ettiğinde en çok hangisi sizi rahatsız eder?",
+    "w": 1,
+    "o": [
+     [
+      "B",
+      "Verdiğim karara müdahale edildiğini hissetmek."
+     ],
+     [
+      "Z",
+      "Onu ısrarından nasıl vazgeçireceğimi kestirememek."
+     ],
+     [
+      "D",
+      "Onun gözünde bencil biri gibi görünmek."
+     ]
+    ]
+   },
+   {
+    "t": "Aynı kişi sürekli sizden yardım istediğinde ne düşünürsünüz?",
+    "w": 1,
+    "o": [
+     [
+      "D",
+      "Bir kere de o bana yardım etse."
+     ],
+     [
+      "B",
+      "İyi de benim de kendi hayatım var!"
+     ],
+     [
+      "Z",
+      "Ya bundan sonra da hep benden beklerse?"
+     ]
+    ]
+   },
+   {
+    "t": "Bir isteği rahatça geri çevirebilmeniz için en çok hangisine ihtiyaç duyarsınız?",
+    "w": 1,
+    "o": [
+     [
+      "B",
+      "Kararıma saygı duyulmasına."
+     ],
+     [
+      "D",
+      "Hayır dediğimde aramızdaki yakınlığın değişmeyeceğini hissetmeye."
+     ],
+     [
+      "Z",
+      "Karşımdaki kişinin başka bir çözüm bulabileceğini bilmeye."
      ]
     ]
    }
@@ -144,29 +162,7 @@ window.KONU_TESTLERI = {
     "dene": "Bu hafta bir istek geldiğinde cevap vermeden önce bedeninizin nerede gerildiğini fark edin ve kendinize “Bu bana uyuyor mu?” diye sorun."
    }
   },
-  "bonus": {
-   "DZ": {
-    "t": "Biri benden hiç yardım istemese en çok hangisi içime dokunurdu?",
-    "o": {
-     "D": "Artık ona gerekli olmadığımı, değerimin azaldığını hissetmek.",
-     "Z": "Gerektiğinde onun da bana destek olmayacağını düşünmek."
-    }
-   },
-   "DB": {
-    "t": "Bir isteği geri çevirmem gerektiğinde beni en çok zorlayan hangisi?",
-    "o": {
-     "D": "Aramızdaki sevgiyi, onun gözündeki değerli yerimi yitirmek.",
-     "B": "Ortamın huzurunu bozmak, biriyle karşı karşıya gelmek."
-    }
-   },
-   "ZB": {
-    "t": "Bir kez “hayır” desem sonrasında içimde ne kalır?",
-    "o": {
-     "Z": "Rahatlık ve tedirginlik: Bunun sonu nereye varacak acaba?",
-     "B": "Rahatlık ve huzursuzluk: Sınırımı çizdim, ortam bozuldu mu?"
-    }
-   }
-  }
+  "onayli": true
  },
  "yorgun": {
   "baslik": "Yorgunken bile neden duramıyorsunuz?",
