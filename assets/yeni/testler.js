@@ -4,7 +4,7 @@ window.KONU_TESTLERI = {
   "giris": "Bu sekiz soru, “tabii” dediğiniz anlardan yola çıkarak hangi merkezden tepki verdiğinizi görmenize yardım eder. Doğru ya da yanlış cevap yok; size en yakın geleni seçin.",
   "sorular": [
    {
-    "t": "Daha önceden planınız olduğu hâlde bir yakınınız sizden yardım istediğinde hayır demenizi en çok ne zorlaştırır?",
+    "t": "Önceden bir planınız olduğu hâlde bir yakınınız sizden yardım istediğinde hayır demenizi en çok ne zorlaştırır?",
     "w": 1,
     "o": [
      [
@@ -22,7 +22,7 @@ window.KONU_TESTLERI = {
     ]
    },
    {
-    "t": "İş arkadaşınız yetiştiremeyeceğini düşündüğü kendi işlerinden birini yapmanızı istediğinde ilk içinizden hangisi geçer?",
+    "t": "İş arkadaşınız yetiştiremeyeceğini düşündüğü kendi işlerinden birini yapmanızı istediğinde içinizden ilk hangisi geçer?",
     "w": 1,
     "o": [
      [
@@ -40,7 +40,7 @@ window.KONU_TESTLERI = {
     ]
    },
    {
-    "t": "İstemediğiniz hâlde birine evet dediğinizde sonrasında en çok hangisi canınızı sıkar?",
+    "t": "İstemediğiniz hâlde birine “evet” dediğinizde sonradan en çok hangisi canınızı sıkar?",
     "w": 1,
     "o": [
      [
@@ -58,12 +58,12 @@ window.KONU_TESTLERI = {
     ]
    },
    {
-    "t": "Birine yardım ettikten sonra hangisi sizi daha çok rahatlatır?",
+    "t": "Birine yardım ettikten sonra hangisi sizi en çok rahatlatır?",
     "w": 1,
     "o": [
      [
       "D",
-      "Verdiğim emeği fark edip içtenlikle teşekkür etmesi."
+      "Karşımdakinin verdiğim emeği fark edip içtenlikle teşekkür etmesi."
      ],
      [
       "Z",
@@ -76,7 +76,7 @@ window.KONU_TESTLERI = {
     ]
    },
    {
-    "t": "Bir isteği geri çevirdiniz ve karşı taraf sessiz kaldı. İlk içinizden hangisi geçer?",
+    "t": "Bir isteği geri çevirdiniz ve karşı taraf sessiz kaldı. İçinizden ilk hangisi geçer?",
     "w": 1,
     "o": [
      [
@@ -121,7 +121,7 @@ window.KONU_TESTLERI = {
      ],
      [
       "B",
-      "İyi de benim de kendi hayatım var!"
+      "İyi de benim de kendi hayatım var."
      ],
      [
       "Z",
@@ -150,7 +150,7 @@ window.KONU_TESTLERI = {
   ],
   "sonuc": {
    "D": {
-    "yorum": "Hayır diyememenizin altında “Verirsem sevilirim” inancı olabilir; bu konuda sizi zorlayan şey, ihtiyacınızı söyleyince değersiz görünme korkusu olabilir.",
+    "yorum": "Hayır diyememenizin altında “Verirsem sevilirim” inancı olabilir; ihtiyacınızı söyleyince değersiz görünmekten korkabilirsiniz.",
     "dene": "Bu hafta bir isteğe hemen cevap vermeden “Bakayım, akşam döneceğim” deyin ve o arada kendi ihtiyacınızı bir kâğıda yazın."
    },
    "Z": {
@@ -158,8 +158,8 @@ window.KONU_TESTLERI = {
     "dene": "Bu hafta küçük bir isteğe hayır deyin ve sonrasında gerçekte ne olduğunu kafanızdaki senaryoyla karşılaştırarak not edin."
    },
    "B": {
-    "yorum": "Bu konuda sizi zorlayan şey, huzur bozulmasın diye bastırdığınız ve sonra kızgınlık olarak geri dönen öfke olabilir; sınırınız çiğnendiğinde bedeniniz bunu sizden önce biliyor olabilir.",
-    "dene": "Bu hafta bir istek geldiğinde cevap vermeden önce bedeninizin nerede gerildiğini fark edin ve kendinize “Bu bana uyuyor mu?” diye sorun."
+    "yorum": "Bu konuda sizi zorlayan şey, huzur bozulmasın diye bastırdığınız ve sonra kızgınlık olarak geri dönen öfke olabilir; sınırınız aşıldığında içinizdeki “hayır” çoğu zaman sözlerinizden önce gelir; sorun onu söylemekte.",
+    "dene": "Bir dahaki ricada “evet” demeden önce bir an durun ve kendinize sorun: “Bu bana uyuyor mu, benim alanıma saygı duyuyor mu?”"
    }
   },
   "onayli": true
