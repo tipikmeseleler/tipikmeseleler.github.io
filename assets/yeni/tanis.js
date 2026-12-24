@@ -29,8 +29,8 @@
     donus = e.currentTarget;
     var dik = window.matchMedia('(max-width:720px)').matches;
     ic.classList.toggle('d', dik);
-    v.poster = 'assets/yeni/img/tanis-' + (dik ? 'dikey' : 'yatay') + '.jpg';
-    v.src = 'assets/video/koc-tanitim-' + (dik ? 'dikey' : 'yatay') + '.mp4';
+    v.poster = 'assets/yeni/img/tanis-' + (dik ? 'dikey' : 'yatay') + '.jpg?v=2';
+    v.src = 'assets/video/koc-tanitim-' + (dik ? 'dikey' : 'yatay') + '.mp4?v=2';
     son.innerHTML = SON[donus.getAttribute('data-tanis')] || SON.ana;
     son.classList.remove('g');
     lb.classList.add('acik'); document.body.style.overflow = 'hidden';
