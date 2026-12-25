@@ -126,7 +126,9 @@
 @media (max-width:1100px){#akis .akis8{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media (max-width:639px){#akis .akis8{grid-template-columns:1fr;grid-auto-rows:auto;gap:12px}#akis .k{padding:18px}#akis .k .no{font-size:48px}#akis .k h3{font-size:20px}}
 </style>
-<style>.si-alt{margin-left:auto;display:flex;gap:4px;flex-wrap:wrap}.si-alt a{width:44px;height:44px;display:inline-flex;align-items:center;justify-content:center;border-radius:50%;color:rgba(247,240,230,.8);transition:color .2s,background .2s}.si-alt a:hover,.si-alt a:focus-visible{color:#F7F0E6;background:rgba(247,240,230,.08)}</style><style>header nav a[aria-current="page"]{color:#F0A182}</style></head>
+<style>.si-alt{margin-left:auto;display:flex;gap:4px;flex-wrap:wrap}.si-alt a{width:44px;height:44px;display:inline-flex;align-items:center;justify-content:center;border-radius:50%;color:rgba(247,240,230,.8);transition:color .2s,background .2s}.si-alt a:hover,.si-alt a:focus-visible{color:#F7F0E6;background:rgba(247,240,230,.08)}</style><style>header nav a[aria-current="page"]{color:#F0A182}</style><script defer src="https://cloud.umami.is/script.js" data-website-id="505689d0-e190-4ec9-8d0e-adec879ddee3"></script>
+<script>document.addEventListener("click",function(e){var a=e.target.closest&&e.target.closest("a[href]");if(!a||!window.umami)return;var h=a.getAttribute("href")||"";var n=/youtube\.com|youtu\.be/.test(h)?"youtube":/instagram\.com/.test(h)?"instagram":/tiktok\.com/.test(h)?"tiktok":/(x|twitter)\.com/.test(h)?"x":/^tel:/.test(h)?"telefon":/wa\.me|whatsapp/.test(h)?"whatsapp":/^mailto:/.test(h)?"eposta":/merkez-testi\.html/.test(h)?"teste-git":/bireysel-kocluk\.html/.test(h)?"kocluga-git":/grup-egitimleri\.html/.test(h)?"programa-git":"";if(n)try{umami.track(n,{sayfa:location.pathname})}catch(_){}},true);</script>
+</head>
 <body>
 <div class="ana pr">
 
@@ -303,6 +305,7 @@
 <label>E-posta adresiniz<input type="email" name="eposta" required autocomplete="email"></label>
 <label>Telefon numaranız<input type="tel" name="tel" required autocomplete="tel" inputmode="tel" placeholder="05xx xxx xx xx" minlength="10" oninvalid="this.setCustomValidity('Lütfen sizi arayabileceğimiz bir telefon numarası yazın.')" oninput="this.setCustomValidity('')"><span style="display:block; font-weight:400; font-size:13.5px; line-height:1.5; color:#6b7385; margin-top:6px">Kayıtlar açılınca ekibimizden biri sizi arayıp bilgi verecek. Size uygun saatleri aşağıdaki kutuya yazabilirsiniz. Numaranızı yalnızca başvurunuzla ilgili sizi aramak (seans/program, tarih ve ücret bilgisi vermek) için kullanırız; tanıtım amaçlı arama yapmayız.</span></label>
 <label>Sizi Enneagram’a getiren soru nedir? <span style="font-weight:400; color:#6b7385">(isteğe bağlı; lütfen sağlıkla ilgili kişisel bilgi paylaşmayın)</span><textarea name="mesaj"></textarea></label>
+<label>Bizi nereden duydunuz? <span style="font-weight:400; color:#6b7385">(isteğe bağlı)</span><select name="kaynak"><option value="">Seçin</option><option>YouTube</option><option>Instagram</option><option>TikTok</option><option>X (Twitter)</option><option>Google araması</option><option>Bir tanıdığımın tavsiyesi</option><option>Diğer</option></select></label>
 <input type="text" name="_honey" tabindex="-1" autocomplete="off" style="position:absolute; left:-9999px" aria-hidden="true">
 <label class="onay"><input type="checkbox" name="onay" required><span><a href="kvkk.html" target="_blank">KVKK Aydınlatma Metni</a>'ni okudum, anladım.</span></label>
 <label class="onay"><input type="checkbox" name="izin" required oninvalid="this.setCustomValidity('Size duyuru gönderebilmemiz için e-posta iznini işaretlemeniz gerekiyor.')" onchange="this.setCustomValidity('')"><span>Enneagram Programı’nın kayıtları açıldığında Tipik Meseleler’in bana e-postayla duyuru göndermesine izin veriyorum. İznimi istediğim zaman, gelen e-postadaki bağlantıyla ya da tipikmeseleler@gmail.com adresine yazarak geri alabilirim.</span></label>
@@ -347,8 +350,8 @@
     body.append(ENTRY.ad, ad);
     body.append(ENTRY.eposta, f.eposta.value.trim());
     body.append(ENTRY.konu, 'Enneagram Programı ön kayıt (Aydınlatma okundu) [form: program] [E-posta izni: Evet | metin: PROG-v1 | ' + new Date().toISOString() + ']');
-    var tel = f.tel ? f.tel.value.trim() : ''; body.append(ENTRY.mesaj, (tel ? 'Telefon: ' + tel + '\n\n' : '') + f.mesaj.value.trim());
-    var btn = f.querySelector('button'); btn.disabled = true;
+    var tel = f.tel ? f.tel.value.trim() : ''; body.append(ENTRY.mesaj, (f.kaynak && f.kaynak.value ? 'Nereden duydu: ' + f.kaynak.value + '\n' : '') + (tel ? 'Telefon: ' + tel + '\n\n' : '') + f.mesaj.value.trim());
+    var btn = f.querySelector('button'); btn.disabled = true; try { window.umami && umami.track('form-program', { kaynak: (f.kaynak && f.kaynak.value) || 'belirtilmedi' }); } catch (_) {}
     fetch(GFORM, { method: 'POST', mode: 'no-cors', body: body }).then(function () {
       f.querySelectorAll('label,button').forEach(function (el) { el.style.display = 'none'; });
       msg.className = 'msg ok';
