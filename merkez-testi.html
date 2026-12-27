@@ -275,10 +275,10 @@ p{margin:0}
         <div class="yakinda" id="videoYakinda"><i></i><b id="videoYakindaMetin"></b></div>
       </div>
       <p class="soru" id="videoSoru"></p>
-      <a class="yt-satir" href="https://www.youtube.com/@TipikMeseleler?sub_confirmation=1" target="_blank" rel="noopener">Bölüm 1 yayına hazırlanıyor · YouTube’da abone olun →</a>
+      <a class="yt-satir" href="https://www.youtube.com/@TipikMeseleler?sub_confirmation=1" target="_blank" rel="noopener" id="b1Satir">İlk bölüm 7 Ocak’ta YouTube’da · Abone olun →</a>
     </div>
     <a href="tipini-kesfet.html" class="kopru" id="kopru">
-      <span class="yakinda-rozet">Yakında</span>
+      <span class="yakinda-rozet">Ücretsiz</span>
       <b>Merkezinize dair ilk ipucu bu; sırada tipiniz var.</b>
       <p><span id="kopruMerkez">Bu</span> merkezde üç tip var: <span id="kopruTipler"></span>. Hangisine daha yakın olduğunuzu netleştirecek, Nilay ve Yiğit’in hazırladığı 63 soruluk kapsamlı test artık burada, ücretsiz.</p>
       <p>Cevaplarınızı bir algoritma değil, iki koç okur ve size kişisel bir raporla döner.</p>
@@ -697,5 +697,5 @@ render();
 </script>
 <p class="yz-not" style="text-align:center;font:12px/1.5 Manrope,sans-serif;opacity:.55;margin:24px 16px 20px">Sitedeki bazı görseller yapay zekâ ile üretilmiştir. · © 2026 Tipik Meseleler · <a href="kvkk.html" style="color:inherit">KVKK</a> · <a href="cerez-politikasi.html" style="color:inherit">Çerez Politikası</a></p>
 <script>(function(){var g=0,s=document.getElementById("sonuc");document.addEventListener("click",function(e){if(!g&&e.target.closest&&e.target.closest("#giris button,#basla")){g=1;try{window.umami&&umami.track("merkez-test-basla")}catch(_){}}},true);if(s)new MutationObserver(function(){if(!s.hidden&&s.offsetParent!==null&&!s._t){s._t=1;var b=(document.getElementById("sonucBaslik")||{}).textContent||"";try{window.umami&&umami.track("merkez-test-bitti",{sonuc:b.slice(0,40)})}catch(_){}}}).observe(s,{attributes:true,attributeFilter:["hidden","style","class"]});})();</script>
-</body>
+<script id="b1SatirJs">(function(){fetch("assets/bolumler.json?t="+Date.now(),{cache:"no-store"}).then(function(r){return r.ok?r.json():{}}).then(function(d){var u=d&&d.giris&&d.giris.url;if(!/^https:\/\/(www\.)?(youtube\.com|youtu\.be)\//.test(u||""))return;var a=document.getElementById("b1Satir");if(a){a.href=u;a.textContent="İlk bölüm yayında · YouTube’da izleyin →";}}).catch(function(){})})();</script></body>
 </html>
