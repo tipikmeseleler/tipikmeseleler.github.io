@@ -37,12 +37,22 @@
   ];
   ogeler = ogeler.map(function (o) { return (o[1].charAt(0) === '#' && o[1].length > 1 && !document.querySelector(o[1])) ? [o[0], (canli ? 'index.html' : 'index.html') + o[1]] : o; });
   if (!canli && document.querySelector('a[href="merkez-testi.html"]')) { canli = true; }
+  function dilLink() {
+    var cevrili = ['index.html', 'tipler.html', 'enneagram-tip-1.html', 'enneagram-tip-2.html', 'enneagram-tip-3.html', 'enneagram-tip-4.html', 'enneagram-tip-5.html', 'enneagram-tip-6.html', 'enneagram-tip-7.html', 'enneagram-tip-8.html', 'enneagram-tip-9.html', 'enneagram.html', 'bolumler.html', 'koclarimiz.html', 'bireysel-kocluk.html', 'tipini-kesfet.html', 'iletisim.html', 'kvkk.html', 'cerez-politikasi.html', 'merkez-testi.html', '404.html'];
+    var en = document.documentElement.lang === 'en';
+    var dosya = location.pathname.split('/').pop() || 'index.html';
+    if (cevrili.indexOf(dosya) < 0) return '';
+    var hedef = dosya === 'index.html' ? '' : dosya;
+    var href = en ? '../' + hedef : 'en/' + hedef;
+    return '<a href="' + href + '" class="m-dil" hreflang="' + (en ? 'tr' : 'en') + '" lang="' + (en ? 'tr' : 'en') + '" aria-label="' + (en ? 'Türkçe' : 'English') + '">' + (en ? 'TR' : 'EN') + '</a>';
+  }
   var logo = (document.querySelector('.ana header img') || {}).src || 'assets/yeni/img/logo-ikon-k.png';
   var bar = document.createElement('div');
   bar.className = 'm-cubuk';
   bar.innerHTML =
     '<button type="button" class="m-ac" aria-label="Menüyü aç" aria-expanded="false" aria-controls="m-cekmece"><span></span><span></span><span></span></button>' +
     '<a href="#" class="m-logo" aria-label="Tipik Meseleler ana sayfa"><img src="' + logo + '" alt=""><b><i>TİPİK</i> MESELELER</b></a>' +
+    dilLink() +
     '<a href="' + (test.indexOf('/') > -1 ? test.replace(/[^\/]*$/, '') : '') + 'iletisim.html" class="m-cta">Bize ulaşın</a>';
   var cek = document.createElement('div');
   cek.className = 'm-perde';

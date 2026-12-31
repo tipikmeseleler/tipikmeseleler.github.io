@@ -106,3 +106,6 @@ img{max-width:100%}
 .takip-kart .dugmeler{display:flex;flex-wrap:wrap;gap:10px;margin-top:4px}
 .takip-kart .dugmeler a{display:inline-flex;align-items:center;padding:10px 16px;border-radius:999px;font:700 14px/1 Manrope,system-ui,sans-serif;text-decoration:none;border:1.5px solid #22304A;color:#22304A}
 .takip-kart .dugmeler a{flex:1 1 calc(50% - 10px);justify-content:center;box-sizing:border-box}
+
+.m-dil{display:inline-flex;align-items:center;justify-content:center;min-width:36px;height:32px;padding:0 8px;margin-left:auto;margin-right:2px;border:1.5px solid currentColor;border-radius:999px;font:800 12px/1 Manrope,system-ui,sans-serif;letter-spacing:.06em;text-decoration:none;color:inherit;opacity:.85}
+.m-dil+.m-cta{margin-left:0}
